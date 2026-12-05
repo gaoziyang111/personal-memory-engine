@@ -1,0 +1,7 @@
+1. MCP tools discovered: 15
+2. Session A saved via MCP: MCP smoke test memory uses local SQLite.
+3. Session A extracted pending candidates: 1
+4. Session A and its MCP server process exited
+5. New MCP session retrieved: MCP smoke test memory uses local SQLite.
+6. Persisted state: active_memories=1, pending_candidates=1
+MCP restart persistence passed with 15 tools

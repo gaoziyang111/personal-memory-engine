@@ -14,6 +14,13 @@ Extracted candidates are separately scanned. Secrets are never written to candid
 - A pre-restore backup is automatically created.
 - All destructive and staging actions are audited.
 
+## User data isolation
+
+- Use a dedicated `PME_DATA_DIR` for each OS user or agent context.
+- Do not share a writable data directory between mutually untrusted users.
+- The application is currently single-user and does not enforce per-record access control.
+- Backups and JSON exports contain the full memory store and must be protected like the live database.
+
 ## Backup format
 
 Each backup is a directory containing `memory.db`, `manifest.json`, and `markdown/`.

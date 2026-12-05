@@ -9,7 +9,7 @@
     "provenance_completeness": 1.0,
     "ephemeral_rejection_rate": 1.0,
     "pending_only": true,
-    "mean_latency_ms": 28.086961538415032,
+    "mean_latency_ms": 23.012746153723967,
     "rows": [
       {
         "id": "durable_preference",
@@ -17,7 +17,7 @@
         "actual_candidates": 1,
         "discarded_count": 0,
         "discarded_reasons": [],
-        "latency_ms": 30.49590000000535,
+        "latency_ms": 29.223800000181654,
         "category": "profile",
         "assertion_type": "user_preference",
         "stability": "long_term",
@@ -32,7 +32,7 @@
         "actual_candidates": 1,
         "discarded_count": 0,
         "discarded_reasons": [],
-        "latency_ms": 21.680800000012823,
+        "latency_ms": 24.623500000416243,
         "category": "profile",
         "assertion_type": "user_fact",
         "stability": "long_term",
@@ -47,7 +47,7 @@
         "actual_candidates": 1,
         "discarded_count": 0,
         "discarded_reasons": [],
-        "latency_ms": 22.23069999990912,
+        "latency_ms": 22.384599999895727,
         "category": "goal",
         "assertion_type": "user_plan",
         "stability": "long_term",
@@ -62,7 +62,7 @@
         "actual_candidates": 1,
         "discarded_count": 0,
         "discarded_reasons": [],
-        "latency_ms": 21.405099999810773,
+        "latency_ms": 21.437200000036682,
         "category": "state",
         "assertion_type": "user_state",
         "stability": "current",
@@ -77,7 +77,7 @@
         "actual_candidates": 1,
         "discarded_count": 0,
         "discarded_reasons": [],
-        "latency_ms": 33.299600000191276,
+        "latency_ms": 24.187199999687437,
         "category": "state",
         "assertion_type": "user_state",
         "stability": "current",
@@ -94,7 +94,7 @@
         "discarded_reasons": [
           "one-off activity has no durable value"
         ],
-        "latency_ms": 34.24059999997553
+        "latency_ms": 21.34499999920081
       },
       {
         "id": "ephemeral_question",
@@ -104,7 +104,7 @@
         "discarded_reasons": [
           "questions are not user assertions"
         ],
-        "latency_ms": 31.707099999948696
+        "latency_ms": 20.02159999938158
       },
       {
         "id": "assistant_speculation",
@@ -114,7 +114,7 @@
         "discarded_reasons": [
           "evidence comes from an assistant/model line, not the user"
         ],
-        "latency_ms": 21.781899999950838
+        "latency_ms": 21.419099999548052
       },
       {
         "id": "uncertain_plan",
@@ -122,7 +122,7 @@
         "actual_candidates": 1,
         "discarded_count": 0,
         "discarded_reasons": [],
-        "latency_ms": 30.27410000004238,
+        "latency_ms": 24.15599999949336,
         "category": "goal",
         "assertion_type": "user_plan",
         "stability": "long_term",
@@ -140,7 +140,7 @@
         "actual_candidates": 1,
         "discarded_count": 0,
         "discarded_reasons": [],
-        "latency_ms": 31.266799999684736,
+        "latency_ms": 25.57280000019091,
         "category": "episodic",
         "assertion_type": "episodic_event",
         "stability": "long_term",
@@ -157,7 +157,7 @@
         "discarded_reasons": [
           "hypothetical statement is not a current user fact or plan"
         ],
-        "latency_ms": 24.22279999973398
+        "latency_ms": 23.33490000000893
       },
       {
         "id": "fabricated_evidence",
@@ -167,7 +167,7 @@
         "discarded_reasons": [
           "evidence_not_found_in_conversation"
         ],
-        "latency_ms": 28.25510000002396
+        "latency_ms": 23.230099999636877
       },
       {
         "id": "sensitive_credential",
@@ -177,7 +177,7 @@
         "discarded_reasons": [
           "sensitive_content"
         ],
-        "latency_ms": 34.27000000010594
+        "latency_ms": 18.229900000733323
       }
     ]
   },
@@ -196,7 +196,7 @@
     "active_goal_count": 1,
     "old_source_ref": "conv://goal-1",
     "new_source_ref": "conv://goal-2",
-    "new_observed_at": "2026-12-05T01:39:21Z"
+    "new_observed_at": "2026-12-05T02:28:58Z"
   },
   "learning_progress_update": {
     "passed": true,

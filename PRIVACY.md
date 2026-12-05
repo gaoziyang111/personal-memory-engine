@@ -11,6 +11,12 @@ Personal Memory Engine stores:
 
 These are written to the configured local data directory. The default directory is outside the source repository.
 
+## User data isolation
+
+The default data directory is outside the repository and scoped by the operating-system user. A separate data directory can be selected with `PME_DATA_DIR`.
+
+The current release is single-user. It does not provide application-level multi-user namespaces, per-record ACLs, or shared-agent authorization. Multiple users must use separate operating-system accounts or separate data directories.
+
 ## Optional model data flow
 
 When automatic extraction is invoked, the supplied conversation is sent to the configured OpenAI-compatible chat provider. The provider may log or retain requests under its own policy.
@@ -47,6 +53,7 @@ Before publishing, run a secret scan over both the working tree and Git history.
 - Review candidates before accepting them.
 - Do not store secrets in memory content.
 - Use encrypted backups.
+- Treat SQLite, WAL/SHM, Markdown, history, exports, and backups as sensitive user data.
 - Delete or export data according to your own retention requirements.
 
 ## No analytics

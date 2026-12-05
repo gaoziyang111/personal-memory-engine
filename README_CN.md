@@ -2,9 +2,43 @@
 
 [English](README.md)
 
+[![CI](https://github.com/gaoziyang111/personal-memory-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/gaoziyang111/personal-memory-engine/actions/workflows/ci.yml)
+
+**A model-agnostic, local-first long-term memory engine for AI agents, powered by MCP.**
+
+**Give Your AI Agents a Persistent Memory.**
+
 本地优先、可跨 Codex 会话使用的个人长期记忆系统。它通过 **MCP stdio Server** 向 Codex 暴露记忆工具，以 **SQLite + FTS5** 为结构化事实源，并维护可读的 **Markdown 镜像**。DeepSeek 或其他 OpenAI 兼容模型只用于记忆提取等语言理解任务，核心存取、冲突判断、安全过滤和检索均由本地程序完成。
 
-## 当前状态
+## 目录
+
+- [项目定位](#项目定位)
+- [项目解决的问题](#项目解决的问题)
+- [核心功能与当前状态](#核心功能与当前状态)
+- [核心 MCP 场景](#核心-mcp-场景)
+- [实际运行演示](#实际运行演示)
+- [一、快速开始](#一快速开始)
+- [二、注册到 Codex MCP](#二注册到-codex-mcp)
+- [五、记忆分类与规则](#五记忆分类与规则)
+- [六、数据与安全](#六数据与安全)
+- [七、备份与恢复](#七备份与恢复)
+- [八、开发与测试](#八开发与测试)
+- [十、已知限制与下一步](#十已知限制与下一步)
+- [License](#license)
+
+## 项目定位
+
+- **Codex**：MCP stdio 集成已实际测试。
+- **DeepSeek API**：通过通用 OpenAI 兼容接口接入；当前仓库不包含真实 API Key。
+- **MCP-compatible Agent architecture**：使用标准 MCP stdio 工具，但除 Codex 外的客户端尚未完成完整验证。
+
+## 项目解决的问题
+
+AI Agent 在不同会话之间会丢失有价值的上下文，导致用户反复说明背景、偏好、目标、项目决策和学习进度，并产生不一致的回答。Personal Memory Engine 提供本地、可审计的记忆层，只检索与当前任务相关的信息，并将不确定的提取结果保留为待确认候选。
+
+## 核心功能与当前状态
+
+当前版本：**0.1.0**
 
 - Phase 1 MVP：已完成并通过测试。
 - Phase 2 自动记忆：已完成候选提取、分类、去重、冲突保护、待确认审核。
@@ -13,7 +47,28 @@
 
 社区文档：[贡献指南](CONTRIBUTING.md)、[行为准则](CODE_OF_CONDUCT.md)、[变更日志](CHANGELOG.md)。
 
-已实际验证：**Windows 与 WSL Python 3.12 上各 35 项 pytest 全部通过**。此外使用三个全新的真实 `codex exec` 会话完成 Codex-native MCP 调用：会话 A 调用 `save_memory`，会话 B 在新进程中调用 `search_memories` 并取回同一条记忆，会话 C 调用 `extract_memories` 后确认候选保持 pending、正式记忆数量不变。实际环境为 Windows、Python 3.14.6、SQLite 3.53.2（FTS5 可用）、Codex CLI 0.173.0-alpha.4.1。代码要求 Python 3.12+。
+## 核心 MCP 场景
+
+1. 会话 A 中，Codex 调用 `save_memory` 保存用户明确表达的长期信息。
+2. MCP Server 校验并写入本地 SQLite。
+3. 新会话 B 中，Codex 根据当前任务调用 `build_memory_context` 或 `search_memories`。
+4. 检索器只返回相关的 top-K 记忆，并附带来源、置信度和稳定性。
+5. 自动提取的不确定信息保持 pending，直到用户明确确认。
+
+## 实际运行演示
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\smoke-mcp.ps1
+```
+
+该演示通过一个 MCP Server 进程保存合成记忆，重启进程后从新会话检索该记忆，并验证候选仍处于 pending 状态。
+
+- [终端演示记录](docs/demo/terminal-demo.txt)
+- [演示与 GIF 录制说明](docs/demo/README.md)
+
+仓库不包含伪造截图或不存在的 GIF。完成真实录制后，可将 `demo.gif` 放入 `docs/demo/` 并在 README 中展示。
+
+已实际验证：**Windows 与 WSL Python 3.12 上各 36 项 pytest 全部通过**。此外使用三个全新的真实 `codex exec` 会话完成 Codex-native MCP 调用：会话 A 调用 `save_memory`，会话 B 在新进程中调用 `search_memories` 并取回同一条记忆，会话 C 调用 `extract_memories` 后确认候选保持 pending、正式记忆数量不变。实际环境为 Windows、Python 3.14.6、SQLite 3.53.2（FTS5 可用）、Codex CLI 0.173.0-alpha.4.1。代码要求 Python 3.12+。
 
 > 目前没有可用的 DeepSeek API Key，因此真实模型远程调用未执行；LLM 路径使用严格模拟响应测试，API 不可用时会自动降级到本地规则提取，且不影响记忆读取与检索。
 
@@ -260,4 +315,4 @@ personal-memory-engine/
 - [NOTICE](NOTICE)
 - [第三方依赖声明](THIRD_PARTY_NOTICES.md)
 
-Copyright 2026 [COPYRIGHT HOLDER].
+Copyright 2026 Personal Memory Engine contributors.

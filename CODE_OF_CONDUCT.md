@@ -28,11 +28,11 @@ This policy applies to project repositories, issue trackers, pull requests, disc
 
 Maintainers may edit or remove contributions and may temporarily or permanently restrict participation when behavior violates this policy.
 
-A private enforcement contact must be supplied by the project owner before the repository is published. Use `[PROJECT MAINTAINER CONTACT]` as the placeholder until then.
+For sensitive conduct reports, use a private contact method published on the repository owner's GitHub profile. Do not post sensitive details in a public issue. A dedicated project conduct address may be added in a future release.
 
 ## Reporting
 
-Do not report conduct issues in a public thread when they contain private information. Use the private maintainer contact once it is published.
+Do not report conduct issues in a public thread when they contain private information. Use the private contact method published on the repository owner's GitHub profile.
 
 ## Attribution
 

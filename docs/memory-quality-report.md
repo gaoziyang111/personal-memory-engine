@@ -10,7 +10,7 @@ This report is generated from realistic simulated conversations. The LLM respons
 - Provenance completeness: 1.000
 - Ephemeral/speculative rejection rate: 1.000
 - All extracted items remained pending: True
-- Mean extraction latency: 28.09 ms
+- Mean extraction latency: 23.01 ms
 - Paraphrase deduplication: passed
 - Goal change supersession: passed
 - Current learning-progress update: passed

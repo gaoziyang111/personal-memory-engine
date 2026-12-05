@@ -54,8 +54,8 @@
   "retrieval": {
     "precision_at_k": 0.3333333333333333,
     "recall_at_k": 1.0,
-    "mean_latency_ms": 17.587533333274525,
-    "p95_latency_ms": 20.06649999975707,
+    "mean_latency_ms": 19.79603333347768,
+    "p95_latency_ms": 22.954800000661635,
     "queries": [
       {
         "query": "Atlas SQLite architecture",
@@ -64,7 +64,7 @@
         "hits": 2,
         "precision_at_k": 0.6666666666666666,
         "recall_at_k": 1.0,
-        "latency_ms": 18.97689999987051
+        "latency_ms": 19.156399999701534
       },
       {
         "query": "Rust learning progress",
@@ -73,7 +73,7 @@
         "hits": 1,
         "precision_at_k": 0.3333333333333333,
         "recall_at_k": 1.0,
-        "latency_ms": 16.94210000005114
+        "latency_ms": 21.849200000360725
       },
       {
         "query": "career goal AI architect",
@@ -82,7 +82,7 @@
         "hits": 1,
         "precision_at_k": 0.3333333333333333,
         "recall_at_k": 1.0,
-        "latency_ms": 20.06649999975707
+        "latency_ms": 23.98280000033992
       },
       {
         "query": "Python backend experience",
@@ -91,7 +91,7 @@
         "hits": 1,
         "precision_at_k": 0.3333333333333333,
         "recall_at_k": 1.0,
-        "latency_ms": 19.937900000059017
+        "latency_ms": 22.954800000661635
       },
       {
         "query": "React dashboard",
@@ -100,7 +100,7 @@
         "hits": 1,
         "precision_at_k": 0.3333333333333333,
         "recall_at_k": 1.0,
-        "latency_ms": 20.203800000217598
+        "latency_ms": 21.896199999901
       },
       {
         "query": "Kubernetes ingress controller timeout",
@@ -109,7 +109,7 @@
         "hits": 0,
         "precision_at_k": 0.0,
         "recall_at_k": 1.0,
-        "latency_ms": 9.39799999969182
+        "latency_ms": 8.936799999901268
       }
     ]
   },

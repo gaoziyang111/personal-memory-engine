@@ -2,6 +2,8 @@
 
 [简体中文](README_CN.md)
 
+[![CI](https://github.com/gaoziyang111/personal-memory-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/gaoziyang111/personal-memory-engine/actions/workflows/ci.yml)
+
 **A model-agnostic, local-first long-term memory engine for AI agents, powered by MCP.**
 
 **Give Your AI Agents a Persistent Memory.**
@@ -15,6 +17,24 @@ The project is designed around four principles:
 - **Candidate review** — uncertain or inferred information never writes directly to confirmed memory.
 - **Provider independence** — DeepSeek, OpenAI, or another compatible endpoint can be configured; storage and retrieval are provider-agnostic.
 
+## Contents
+
+- [What problem it solves](#what-problem-it-solves)
+- [Core scenario](#core-scenario)
+- [Core features](#core-features)
+- [Demo](#demo)
+- [Architecture](#architecture)
+- [Installation](#installation)
+- [Configuration](#configuration)
+- [Codex MCP integration](#codex-mcp-integration)
+- [Memory model](#memory-model)
+- [MCP tools](#mcp-tools)
+- [Testing](#testing)
+- [Privacy and security](#privacy-and-security)
+- [Current limitations](#current-limitations)
+- [Roadmap](#roadmap)
+- [License](#license)
+
 ## What problem it solves
 
 AI agents lose useful context between sessions. Repeating background, preferences, goals, project decisions and learning progress wastes time and creates inconsistent answers. Personal Memory Engine provides a local, auditable memory layer that retrieves only task-relevant context and keeps uncertain extracted information under explicit review.
@@ -25,9 +45,19 @@ AI agents lose useful context between sessions. Repeating background, preference
 - **DeepSeek API** — supported through the generic OpenAI-compatible chat adapter; no real external API key is included in the repository.
 - **MCP-compatible agents** — the server uses standard MCP stdio tools, but clients other than Codex have not yet been fully validated.
 
+## Core scenario
+
+The core cross-session workflow is:
+
+1. In session A, Codex calls `save_memory` with durable user information.
+2. The MCP server validates the write and stores it in local SQLite.
+3. In a new session B, Codex calls `build_memory_context` or `search_memories` with the current task.
+4. The retriever returns only relevant top-K memories, including provenance and confidence.
+5. Uncertain extracted information remains a pending candidate until the user confirms it.
+
 ## Core features
 
-Current version: **0.2.0**
+Current version: **0.1.0**
 
 Implemented and tested:
 
@@ -43,7 +73,22 @@ Implemented and tested:
 - MCP stdio server with 15 tools.
 - Backup, restore, JSON export, candidate review, and audit history.
 
-The checked-in test suite currently contains **35 passing tests** on Windows and WSL Ubuntu with Python 3.12. Real DeepSeek inference has not been exercised in this repository because no API key is included.
+The checked-in test suite currently contains **36 passing tests** on Windows and WSL Ubuntu with Python 3.12. Real DeepSeek inference has not been exercised in this repository because no API key is included.
+
+## Demo
+
+Actual terminal demonstration:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\smoke-mcp.ps1
+```
+
+The run saves a synthetic memory through one MCP server process, restarts the server, retrieves the memory from a new session, and verifies pending extraction state.
+
+- [Terminal demo transcript](docs/demo/terminal-demo.txt)
+- [Demo and GIF recording guide](docs/demo/README.md)
+
+No fabricated screenshot or GIF is included. A `docs/demo/demo.gif` asset can be added after recording the verified terminal flow.
 
 ## Architecture
 
@@ -303,4 +348,4 @@ Personal Memory Engine is licensed under the **Apache License 2.0**.
 - [NOTICE](NOTICE)
 - [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-Copyright 2026 [COPYRIGHT HOLDER].
+Copyright 2026 Personal Memory Engine contributors.

@@ -1,7 +1,7 @@
 # Test and Verification Report
 
 Date: 2026-12-05
-Version: 0.2.0
+Version: 0.1.0
 
 ## Environment
 
@@ -23,7 +23,7 @@ Local paths and session identifiers were removed from this public report.
 .\.venv\Scripts\python.exe -m pytest
 ```
 
-Result: **35 passed in 6.21s on Windows; 35 passed under WSL Ubuntu Python 3.12.3**.
+Result: **36 passed in 6.14s on Windows; 36 passed under WSL Ubuntu Python 3.12.3**.
 
 ```powershell
 .\.venv\Scripts\ruff.exe check src tests scripts
@@ -33,6 +33,18 @@ Result: **35 passed in 6.21s on Windows; 35 passed under WSL Ubuntu Python 3.12.
 Result: **All checks passed**.
 
 Coverage includes CRUD, persistence, duplicate merging, goal replacement, category isolation, lower-confidence conflicts, FTS synchronization, irrelevant-query rejection, context budget, extraction review, fabricated-evidence rejection, API outage fallback, sensitive-data rejection, backup/restore, Markdown-not-used-for-retrieval, episodic coexistence, superseded-update prevention, merge before/after history, architecture boundaries, and realistic simulated memory-quality conversations.
+
+## Test layers and evidence
+
+| Layer | Execution | What it proves |
+|---|---|---|
+| Unit and integration tests | Real local code against temporary SQLite databases | CRUD, retrieval, consolidation, backups, security boundaries and memory-quality gate behavior |
+| MCP SDK smoke test | Real local MCP server processes | Tool discovery, save, process restart, cross-process retrieval and pending extraction |
+| Codex-native MCP E2E | Real local Codex CLI sessions with synthetic data | Actual Codex MCP routing, persistence and cross-session retrieval |
+| Memory-quality evaluation | Deterministic mock model responses | Quality-gate, evidence validation, deduplication and storage behavior |
+| External DeepSeek model quality | Not executed | No claim is made about real-model precision, recall, latency or generalization |
+
+The 1.000 quality metrics are therefore **fixture-specific pipeline checks**, not evidence of real DeepSeek extraction quality or real-world generalization.
 
 ## Codex-native MCP end-to-end test
 
@@ -85,8 +97,8 @@ Verified:
 | Retrieval Precision@K | 0.333 |
 | Retrieval Recall@K | 1.000 |
 | Conflict update accuracy | 1.000 |
-| Mean retrieval latency | 17.59 ms |
-| P95 retrieval latency | 20.07 ms |
+| Mean retrieval latency | 19.80 ms |
+| P95 retrieval latency | 22.95 ms |
 
 Precision@K uses `K` as the denominator, including queries with one gold memory and `K=3`.
 
@@ -101,7 +113,7 @@ Precision@K uses `K` as the denominator, including queries with one gold memory 
 | Fact/type/stability classification accuracy | 1.000 |
 | Provenance completeness | 1.000 |
 | Ephemeral/speculative rejection rate | 1.000 |
-| Mean extraction latency | 18.10 ms |
+| Mean extraction latency | 23.01 ms |
 | All extracted items remained pending | true |
 | Paraphrase deduplication | passed |
 | Goal change supersession | passed |
