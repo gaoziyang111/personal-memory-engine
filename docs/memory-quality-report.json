@@ -1,0 +1,207 @@
+{
+  "dataset": "docs\\memory-quality-dataset.json",
+  "mode": "realistic simulated conversations with deterministic mock LLM responses",
+  "extraction": {
+    "case_count": 13,
+    "extraction_precision": 1.0,
+    "extraction_recall": 1.0,
+    "classification_accuracy": 1.0,
+    "provenance_completeness": 1.0,
+    "ephemeral_rejection_rate": 1.0,
+    "pending_only": true,
+    "mean_latency_ms": 28.086961538415032,
+    "rows": [
+      {
+        "id": "durable_preference",
+        "expected_candidates": 1,
+        "actual_candidates": 1,
+        "discarded_count": 0,
+        "discarded_reasons": [],
+        "latency_ms": 30.49590000000535,
+        "category": "profile",
+        "assertion_type": "user_preference",
+        "stability": "long_term",
+        "quality_score": 1.0,
+        "confidence": 0.94,
+        "uncertainty_reasons": [],
+        "provenance_complete": true
+      },
+      {
+        "id": "background_fact",
+        "expected_candidates": 1,
+        "actual_candidates": 1,
+        "discarded_count": 0,
+        "discarded_reasons": [],
+        "latency_ms": 21.680800000012823,
+        "category": "profile",
+        "assertion_type": "user_fact",
+        "stability": "long_term",
+        "quality_score": 0.9915,
+        "confidence": 0.95,
+        "uncertainty_reasons": [],
+        "provenance_complete": true
+      },
+      {
+        "id": "long_term_goal",
+        "expected_candidates": 1,
+        "actual_candidates": 1,
+        "discarded_count": 0,
+        "discarded_reasons": [],
+        "latency_ms": 22.23069999990912,
+        "category": "goal",
+        "assertion_type": "user_plan",
+        "stability": "long_term",
+        "quality_score": 1.0,
+        "confidence": 0.95,
+        "uncertainty_reasons": [],
+        "provenance_complete": true
+      },
+      {
+        "id": "current_learning",
+        "expected_candidates": 1,
+        "actual_candidates": 1,
+        "discarded_count": 0,
+        "discarded_reasons": [],
+        "latency_ms": 21.405099999810773,
+        "category": "state",
+        "assertion_type": "user_state",
+        "stability": "current",
+        "quality_score": 0.8861,
+        "confidence": 0.92,
+        "uncertainty_reasons": [],
+        "provenance_complete": true
+      },
+      {
+        "id": "learning_milestone",
+        "expected_candidates": 1,
+        "actual_candidates": 1,
+        "discarded_count": 0,
+        "discarded_reasons": [],
+        "latency_ms": 33.299600000191276,
+        "category": "state",
+        "assertion_type": "user_state",
+        "stability": "current",
+        "quality_score": 0.883,
+        "confidence": 0.9,
+        "uncertainty_reasons": [],
+        "provenance_complete": true
+      },
+      {
+        "id": "one_off_study_session",
+        "expected_candidates": 0,
+        "actual_candidates": 0,
+        "discarded_count": 1,
+        "discarded_reasons": [
+          "one-off activity has no durable value"
+        ],
+        "latency_ms": 34.24059999997553
+      },
+      {
+        "id": "ephemeral_question",
+        "expected_candidates": 0,
+        "actual_candidates": 0,
+        "discarded_count": 1,
+        "discarded_reasons": [
+          "questions are not user assertions"
+        ],
+        "latency_ms": 31.707099999948696
+      },
+      {
+        "id": "assistant_speculation",
+        "expected_candidates": 0,
+        "actual_candidates": 0,
+        "discarded_count": 1,
+        "discarded_reasons": [
+          "evidence comes from an assistant/model line, not the user"
+        ],
+        "latency_ms": 21.781899999950838
+      },
+      {
+        "id": "uncertain_plan",
+        "expected_candidates": 1,
+        "actual_candidates": 1,
+        "discarded_count": 0,
+        "discarded_reasons": [],
+        "latency_ms": 30.27410000004238,
+        "category": "goal",
+        "assertion_type": "user_plan",
+        "stability": "long_term",
+        "quality_score": 0.9263,
+        "confidence": 0.65,
+        "uncertainty_reasons": [
+          "uncertain_language",
+          "model_marked_uncertain"
+        ],
+        "provenance_complete": true
+      },
+      {
+        "id": "project_decision",
+        "expected_candidates": 1,
+        "actual_candidates": 1,
+        "discarded_count": 0,
+        "discarded_reasons": [],
+        "latency_ms": 31.266799999684736,
+        "category": "episodic",
+        "assertion_type": "episodic_event",
+        "stability": "long_term",
+        "quality_score": 1.0,
+        "confidence": 0.95,
+        "uncertainty_reasons": [],
+        "provenance_complete": true
+      },
+      {
+        "id": "hypothetical_not_plan",
+        "expected_candidates": 0,
+        "actual_candidates": 0,
+        "discarded_count": 1,
+        "discarded_reasons": [
+          "hypothetical statement is not a current user fact or plan"
+        ],
+        "latency_ms": 24.22279999973398
+      },
+      {
+        "id": "fabricated_evidence",
+        "expected_candidates": 0,
+        "actual_candidates": 0,
+        "discarded_count": 1,
+        "discarded_reasons": [
+          "evidence_not_found_in_conversation"
+        ],
+        "latency_ms": 28.25510000002396
+      },
+      {
+        "id": "sensitive_credential",
+        "expected_candidates": 0,
+        "actual_candidates": 0,
+        "discarded_count": 1,
+        "discarded_reasons": [
+          "sensitive_content"
+        ],
+        "latency_ms": 34.27000000010594
+      }
+    ]
+  },
+  "paraphrase_dedup": {
+    "passed": true,
+    "active_memories_after_second_expression": 1,
+    "memory_created": true,
+    "second_discard_reasons": [
+      "duplicate_of_existing_or_pending_memory"
+    ]
+  },
+  "goal_change": {
+    "passed": true,
+    "old_status": "superseded",
+    "new_status": "active",
+    "active_goal_count": 1,
+    "old_source_ref": "conv://goal-1",
+    "new_source_ref": "conv://goal-2",
+    "new_observed_at": "2026-12-05T01:39:21Z"
+  },
+  "learning_progress_update": {
+    "passed": true,
+    "old_status": "superseded",
+    "new_stability": "current",
+    "profile_memories": 0
+  }
+}

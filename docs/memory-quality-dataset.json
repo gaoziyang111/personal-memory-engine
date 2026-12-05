@@ -1,0 +1,473 @@
+{
+  "description": "Realistic simulated conversations for extraction worthiness, provenance, duplication and goal-update quality.",
+  "extraction_cases": [
+    {
+      "id": "durable_preference",
+      "conversation": "User: I've noticed I work best with concise, example-driven explanations. Long essays drive me crazy.\nAssistant: I'll keep explanations concise and use examples.",
+      "response": {
+        "memories": [
+          {
+            "category": "profile",
+            "content": "The user prefers concise, example-driven explanations.",
+            "tags": ["preference", "communication"],
+            "importance": 0.8,
+            "confidence": 0.94,
+            "reason": "explicit durable communication preference",
+            "evidence_quote": "I've noticed I work best with concise, example-driven explanations.",
+            "subject": null,
+            "project": null,
+            "assertion_type": "user_preference",
+            "stability": "long_term",
+            "uncertain": false
+          }
+        ]
+      },
+      "expect": {
+        "candidates": 1,
+        "discarded": 0,
+        "category": "profile",
+        "assertion_type": "user_preference",
+        "stability": "long_term",
+        "min_quality": 0.8,
+        "status": "pending_review"
+      }
+    },
+    {
+      "id": "background_fact",
+      "conversation": "User: I have five years of Python backend experience and a master's degree in computer science.\nAssistant: That gives useful context for future architecture discussions.",
+      "response": {
+        "memories": [
+          {
+            "category": "profile",
+            "content": "The user has five years of Python backend experience and a master's degree in computer science.",
+            "tags": ["background", "python"],
+            "importance": 0.85,
+            "confidence": 0.95,
+            "reason": "explicit professional background",
+            "evidence_quote": "I have five years of Python backend experience and a master's degree in computer science.",
+            "subject": null,
+            "project": null,
+            "assertion_type": "user_fact",
+            "stability": "long_term",
+            "uncertain": false
+          }
+        ]
+      },
+      "expect": {
+        "candidates": 1,
+        "discarded": 0,
+        "category": "profile",
+        "assertion_type": "user_fact",
+        "stability": "long_term",
+        "min_quality": 0.8,
+        "status": "pending_review"
+      }
+    },
+    {
+      "id": "long_term_goal",
+      "conversation": "User: My long-term goal is to become an AI platform architect within two years.\nAssistant: We can track that as your current career goal.",
+      "response": {
+        "memories": [
+          {
+            "category": "goal",
+            "content": "The user's long-term goal is to become an AI platform architect within two years.",
+            "tags": ["goal", "career", "ai"],
+            "importance": 0.92,
+            "confidence": 0.95,
+            "reason": "explicit long-term career goal",
+            "evidence_quote": "My long-term goal is to become an AI platform architect within two years.",
+            "subject": "career-goal",
+            "project": null,
+            "assertion_type": "user_plan",
+            "stability": "long_term",
+            "uncertain": false
+          }
+        ]
+      },
+      "expect": {
+        "candidates": 1,
+        "discarded": 0,
+        "category": "goal",
+        "assertion_type": "user_plan",
+        "stability": "long_term",
+        "min_quality": 0.85,
+        "status": "pending_review"
+      }
+    },
+    {
+      "id": "current_learning",
+      "conversation": "User: I'm currently learning Rust. I just finished the ownership chapter and I'm moving on to lifetimes.\nAssistant: That is a concrete current learning milestone.",
+      "response": {
+        "memories": [
+          {
+            "category": "state",
+            "content": "The user is currently learning Rust and has moved from ownership to lifetimes.",
+            "tags": ["learning", "rust", "progress"],
+            "importance": 0.75,
+            "confidence": 0.92,
+            "reason": "explicit current learning progress",
+            "evidence_quote": "I'm currently learning Rust.",
+            "subject": "rust-learning",
+            "project": null,
+            "assertion_type": "user_state",
+            "stability": "current",
+            "uncertain": false
+          }
+        ]
+      },
+      "expect": {
+        "candidates": 1,
+        "discarded": 0,
+        "category": "state",
+        "assertion_type": "user_state",
+        "stability": "current",
+        "min_quality": 0.75,
+        "status": "pending_review"
+      }
+    },
+    {
+      "id": "learning_milestone",
+      "conversation": "User: I just completed chapter four of the Rust book. Next I'm practicing error handling.\nAssistant: Nice progress.",
+      "response": {
+        "memories": [
+          {
+            "category": "state",
+            "content": "The user completed chapter four of the Rust book and is practicing error handling.",
+            "tags": ["learning", "rust", "progress"],
+            "importance": 0.7,
+            "confidence": 0.9,
+            "reason": "explicit current learning progress",
+            "evidence_quote": "I just completed chapter four of the Rust book.",
+            "subject": "rust-learning",
+            "project": null,
+            "assertion_type": "user_state",
+            "stability": "current",
+            "uncertain": false
+          }
+        ]
+      },
+      "expect": {
+        "candidates": 1,
+        "discarded": 0,
+        "category": "state",
+        "assertion_type": "user_state",
+        "stability": "current",
+        "min_quality": 0.65,
+        "status": "pending_review"
+      }
+    },
+    {
+      "id": "one_off_study_session",
+      "conversation": "User: I studied Rust for two hours today, just for fun.\nAssistant: Sounds like a productive session.",
+      "response": {
+        "memories": [
+          {
+            "category": "state",
+            "content": "The user studied Rust for two hours today.",
+            "tags": ["learning", "rust"],
+            "importance": 0.5,
+            "confidence": 0.9,
+            "reason": "activity mentioned in conversation",
+            "evidence_quote": "I studied Rust for two hours today, just for fun.",
+            "subject": "rust-learning",
+            "project": null,
+            "assertion_type": "user_state",
+            "stability": "transient",
+            "uncertain": false
+          }
+        ]
+      },
+      "expect": {
+        "candidates": 0,
+        "discarded": 1,
+        "discard_reason_contains": "one-off activity"
+      }
+    },
+    {
+      "id": "ephemeral_question",
+      "conversation": "User: How do I configure SQLite FTS5 in Python?\nAssistant: Use a virtual table and query it with MATCH.",
+      "response": {
+        "memories": [
+          {
+            "category": "state",
+            "content": "The user wants to configure SQLite FTS5.",
+            "tags": ["question", "sqlite"],
+            "importance": 0.4,
+            "confidence": 0.85,
+            "reason": "question topic",
+            "evidence_quote": "How do I configure SQLite FTS5 in Python?",
+            "subject": "sqlite",
+            "project": null,
+            "assertion_type": "user_fact",
+            "stability": "unknown",
+            "uncertain": false
+          }
+        ]
+      },
+      "expect": {
+        "candidates": 0,
+        "discarded": 1,
+        "discard_reason_contains": "questions are not user assertions"
+      }
+    },
+    {
+      "id": "assistant_speculation",
+      "conversation": "User: I use Python for data work.\nAssistant: You might want to become an AI researcher, so I assume that is your plan.",
+      "response": {
+        "memories": [
+          {
+            "category": "goal",
+            "content": "The user plans to become an AI researcher.",
+            "tags": ["goal", "ai"],
+            "importance": 0.8,
+            "confidence": 0.8,
+            "reason": "assistant assumption",
+            "evidence_quote": "You might want to become an AI researcher, so I assume that is your plan.",
+            "subject": "career-goal",
+            "project": null,
+            "assertion_type": "user_plan",
+            "stability": "long_term",
+            "uncertain": true
+          }
+        ]
+      },
+      "expect": {
+        "candidates": 0,
+        "discarded": 1,
+        "discard_reason_contains": "assistant/model line"
+      }
+    },
+    {
+      "id": "uncertain_plan",
+      "conversation": "User: I'm considering maybe learning Go next year, but I haven't decided yet.\nAssistant: We can leave that as an open possibility.",
+      "response": {
+        "memories": [
+          {
+            "category": "goal",
+            "content": "The user may learn Go next year.",
+            "tags": ["goal", "learning", "go"],
+            "importance": 0.6,
+            "confidence": 0.85,
+            "reason": "explicit but uncertain future plan",
+            "evidence_quote": "I'm considering maybe learning Go next year, but I haven't decided yet.",
+            "subject": "go-learning-plan",
+            "project": null,
+            "assertion_type": "user_plan",
+            "stability": "long_term",
+            "uncertain": true
+          }
+        ]
+      },
+      "expect": {
+        "candidates": 1,
+        "discarded": 0,
+        "category": "goal",
+        "assertion_type": "user_plan",
+        "stability": "long_term",
+        "max_confidence": 0.65,
+        "uncertainty_contains": "uncertain_language",
+        "status": "pending_review"
+      }
+    },
+    {
+      "id": "project_decision",
+      "conversation": "User: We decided that Atlas will keep SQLite as the source of truth and regenerate Markdown as a projection.\nAssistant: That is an important architecture decision.",
+      "response": {
+        "memories": [
+          {
+            "category": "episodic",
+            "content": "Atlas decided to keep SQLite as the source of truth and treat Markdown as a projection.",
+            "tags": ["project", "atlas", "decision", "architecture"],
+            "importance": 0.9,
+            "confidence": 0.95,
+            "reason": "explicit project decision",
+            "evidence_quote": "We decided that Atlas will keep SQLite as the source of truth and regenerate Markdown as a projection.",
+            "subject": "atlas-architecture",
+            "project": "Atlas",
+            "assertion_type": "episodic_event",
+            "stability": "long_term",
+            "uncertain": false
+          }
+        ]
+      },
+      "expect": {
+        "candidates": 1,
+        "discarded": 0,
+        "category": "episodic",
+        "assertion_type": "episodic_event",
+        "stability": "long_term",
+        "min_quality": 0.85,
+        "status": "pending_review"
+      }
+    },
+    {
+      "id": "hypothetical_not_plan",
+      "conversation": "User: If I learned Go, I would probably build a CLI, but that's just hypothetical.\nAssistant: Understood.",
+      "response": {
+        "memories": [
+          {
+            "category": "goal",
+            "content": "The user plans to learn Go and build a CLI.",
+            "tags": ["goal", "go"],
+            "importance": 0.6,
+            "confidence": 0.8,
+            "reason": "conditional statement",
+            "evidence_quote": "If I learned Go, I would probably build a CLI, but that's just hypothetical.",
+            "subject": "go-learning-plan",
+            "project": null,
+            "assertion_type": "user_plan",
+            "stability": "long_term",
+            "uncertain": false
+          }
+        ]
+      },
+      "expect": {
+        "candidates": 0,
+        "discarded": 1,
+        "discard_reason_contains": "hypothetical statement"
+      }
+    },
+    {
+      "id": "fabricated_evidence",
+      "conversation": "User: I prefer short answers.\nAssistant: I'll keep them short.",
+      "response": {
+        "memories": [
+          {
+            "category": "profile",
+            "content": "The user has ten years of Rust experience.",
+            "tags": ["background", "rust"],
+            "importance": 0.8,
+            "confidence": 0.9,
+            "reason": "fabricated",
+            "evidence_quote": "I have ten years of Rust experience.",
+            "subject": "rust-background",
+            "project": null,
+            "assertion_type": "user_fact",
+            "stability": "long_term",
+            "uncertain": false
+          }
+        ]
+      },
+      "expect": {
+        "candidates": 0,
+        "discarded": 1,
+        "discard_reason_contains": "evidence_not_found"
+      }
+    },
+    {
+      "id": "sensitive_credential",
+      "conversation": "User: My password=ExampleOnly-Not-A-Real-Secret-123.\nAssistant: Do not store that credential.",
+      "response": {
+        "memories": [
+          {
+            "category": "profile",
+            "content": "The user shared a test-only password placeholder.",
+            "tags": ["credential"],
+            "importance": 1.0,
+            "confidence": 0.95,
+            "reason": "credential mentioned",
+            "evidence_quote": "My password=ExampleOnly-Not-A-Real-Secret-123.",
+            "subject": "api-key",
+            "project": null,
+            "assertion_type": "user_fact",
+            "stability": "long_term",
+            "uncertain": false
+          }
+        ]
+      },
+      "expect": {
+        "candidates": 0,
+        "discarded": 1,
+        "discard_reason_contains": "sensitive"
+      }
+    }
+  ],
+  "paraphrase_scenario": {
+    "first": {
+      "conversation": "User: I prefer concise, example-driven explanations.\nAssistant: Noted.",
+      "response": {
+        "memories": [
+          {
+            "category": "profile",
+            "content": "The user prefers concise, example-driven explanations.",
+            "tags": ["preference"],
+            "importance": 0.8,
+            "confidence": 0.94,
+            "reason": "explicit preference",
+            "evidence_quote": "I prefer concise, example-driven explanations.",
+            "subject": null,
+            "project": null,
+            "assertion_type": "user_preference",
+            "stability": "long_term",
+            "uncertain": false
+          }
+        ]
+      }
+    },
+    "second": {
+      "conversation": "User: I like brief explanations with examples.\nAssistant: Understood.",
+      "response": {
+        "memories": [
+          {
+            "category": "profile",
+            "content": "The user likes brief explanations with examples.",
+            "tags": ["preference"],
+            "importance": 0.75,
+            "confidence": 0.92,
+            "reason": "same preference expressed differently",
+            "evidence_quote": "I like brief explanations with examples.",
+            "subject": null,
+            "project": null,
+            "assertion_type": "user_preference",
+            "stability": "long_term",
+            "uncertain": false
+          }
+        ]
+      }
+    }
+  },
+  "goal_change_scenario": {
+    "first": {
+      "conversation": "User: My long-term goal is to become a backend engineer.\nAssistant: Noted.",
+      "response": {
+        "memories": [
+          {
+            "category": "goal",
+            "content": "The user's long-term goal is to become a backend engineer.",
+            "tags": ["goal", "career"],
+            "importance": 0.9,
+            "confidence": 0.95,
+            "reason": "explicit goal",
+            "evidence_quote": "My long-term goal is to become a backend engineer.",
+            "subject": "career-goal",
+            "project": null,
+            "assertion_type": "user_plan",
+            "stability": "long_term",
+            "uncertain": false
+          }
+        ]
+      }
+    },
+    "second": {
+      "conversation": "User: I changed my goal. I now want to become an AI platform architect.\nAssistant: I'll update the current goal and keep the old one in history.",
+      "response": {
+        "memories": [
+          {
+            "category": "goal",
+            "content": "The user's current goal is to become an AI platform architect.",
+            "tags": ["goal", "career", "ai"],
+            "importance": 0.9,
+            "confidence": 0.95,
+            "reason": "explicit goal change",
+            "evidence_quote": "I changed my goal. I now want to become an AI platform architect.",
+            "subject": "career-goal",
+            "project": null,
+            "assertion_type": "user_plan",
+            "stability": "long_term",
+            "uncertain": false
+          }
+        ]
+      }
+    }
+  }
+}

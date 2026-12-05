@@ -1,0 +1,26 @@
+# Codex MCP configuration example.
+# Backup ~/.codex/config.toml before merging. Do not replace existing providers,
+# MCP servers, or user rules.
+#
+# Replace <PROJECT_ROOT> and <DATA_DIR> with paths on your machine. For Windows
+# use escaped TOML paths such as C:\\work\\personal-memory-engine.
+
+[mcp_servers.personal_memory]
+command = '<PROJECT_ROOT>/.venv/Scripts/personal-memory-mcp.exe'
+args = []
+default_tools_approval_mode = "approve"
+startup_timeout_sec = 60
+tool_timeout_sec = 180
+
+[mcp_servers.personal_memory.env]
+PME_DATA_DIR = '<DATA_DIR>'
+PME_LLM_BASE_URL = 'https://api.deepseek.com'
+PME_LLM_MODEL = 'deepseek-flash'
+PYTHONUTF8 = '1'
+PYTHONIOENCODING = 'utf-8'
+# Prefer setting DEEPSEEK_API_KEY in the user environment and restarting Codex.
+# If a local key is stored in the Codex config, add:
+# PME_LLM_API_KEY = '<YOUR_LOCAL_KEY>'
+
+# Linux/WSL alternative command:
+# command = '<PROJECT_ROOT>/.venv/bin/personal-memory-mcp'

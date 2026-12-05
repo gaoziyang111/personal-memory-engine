@@ -1,0 +1,59 @@
+[
+  {
+    "category": "profile",
+    "content": "Example User prefers concise, example-driven technical explanations.",
+    "tags": ["preference", "communication"],
+    "importance": 0.8,
+    "confidence": 0.95,
+    "source": "example",
+    "subject": "communication-style",
+    "assertion_type": "user_preference",
+    "stability": "long_term",
+    "quality_score": 0.9,
+    "observed_at": "2026-01-01T09:00:00Z",
+    "source_ref": "example:conversation-1"
+  },
+  {
+    "category": "goal",
+    "content": "Example User's long-term goal is to become an AI platform architect.",
+    "tags": ["goal", "career", "ai"],
+    "importance": 0.9,
+    "confidence": 0.95,
+    "source": "example",
+    "subject": "career-goal",
+    "assertion_type": "user_plan",
+    "stability": "long_term",
+    "quality_score": 0.95,
+    "observed_at": "2026-01-02T10:00:00Z",
+    "source_ref": "example:conversation-2"
+  },
+  {
+    "category": "state",
+    "content": "Example User is currently learning Rust and completed the ownership chapter.",
+    "tags": ["learning", "rust", "progress"],
+    "importance": 0.75,
+    "confidence": 0.9,
+    "source": "example",
+    "subject": "rust-learning",
+    "assertion_type": "user_state",
+    "stability": "current",
+    "quality_score": 0.85,
+    "observed_at": "2026-01-03T11:00:00Z",
+    "source_ref": "example:conversation-3"
+  },
+  {
+    "category": "episodic",
+    "content": "The example project decided to keep SQLite as the source of truth and Markdown as a projection.",
+    "tags": ["project", "example-project", "decision", "architecture"],
+    "importance": 0.85,
+    "confidence": 0.95,
+    "source": "example",
+    "subject": "example-project-architecture",
+    "project": "Example Project",
+    "assertion_type": "episodic_event",
+    "stability": "long_term",
+    "quality_score": 0.95,
+    "observed_at": "2026-01-04T12:00:00Z",
+    "source_ref": "example:conversation-4"
+  }
+]

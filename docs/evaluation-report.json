@@ -1,0 +1,134 @@
+{
+  "dataset": "docs\\evaluation_dataset.json",
+  "extraction": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "cases": [
+      {
+        "id": "preference",
+        "predicted": 1,
+        "gold": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "discarded": 0
+      },
+      {
+        "id": "goal",
+        "predicted": 1,
+        "gold": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "discarded": 0
+      },
+      {
+        "id": "learning_progress",
+        "predicted": 1,
+        "gold": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "discarded": 0
+      },
+      {
+        "id": "small_talk",
+        "predicted": 0,
+        "gold": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "discarded": 0
+      },
+      {
+        "id": "fabrication_guard",
+        "predicted": 0,
+        "gold": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "discarded": 1
+      }
+    ]
+  },
+  "retrieval": {
+    "precision_at_k": 0.3333333333333333,
+    "recall_at_k": 1.0,
+    "mean_latency_ms": 17.587533333274525,
+    "p95_latency_ms": 20.06649999975707,
+    "queries": [
+      {
+        "query": "Atlas SQLite architecture",
+        "returned": 2,
+        "relevant_expected": 2,
+        "hits": 2,
+        "precision_at_k": 0.6666666666666666,
+        "recall_at_k": 1.0,
+        "latency_ms": 18.97689999987051
+      },
+      {
+        "query": "Rust learning progress",
+        "returned": 1,
+        "relevant_expected": 1,
+        "hits": 1,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "latency_ms": 16.94210000005114
+      },
+      {
+        "query": "career goal AI architect",
+        "returned": 1,
+        "relevant_expected": 1,
+        "hits": 1,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "latency_ms": 20.06649999975707
+      },
+      {
+        "query": "Python backend experience",
+        "returned": 1,
+        "relevant_expected": 1,
+        "hits": 1,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "latency_ms": 19.937900000059017
+      },
+      {
+        "query": "React dashboard",
+        "returned": 1,
+        "relevant_expected": 1,
+        "hits": 1,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "latency_ms": 20.203800000217598
+      },
+      {
+        "query": "Kubernetes ingress controller timeout",
+        "returned": 0,
+        "relevant_expected": 0,
+        "hits": 0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 1.0,
+        "latency_ms": 9.39799999969182
+      }
+    ]
+  },
+  "conflict_resolution": {
+    "accuracy": 1.0,
+    "checks": [
+      {
+        "name": "goal_replacement",
+        "passed": true
+      },
+      {
+        "name": "category_isolation",
+        "passed": true
+      },
+      {
+        "name": "uncertain_conflict_guard",
+        "passed": true
+      }
+    ]
+  },
+  "environment": "local SQLite FTS5; no external model calls; embedding disabled"
+}

@@ -1,0 +1,14 @@
+## Personal Memory Engine
+
+This machine has a local `personal_memory` MCP server.
+
+- At the start of a task that depends on the user's stable background, preferences, goals,
+  projects, learning state, or prior decisions, call `build_memory_context` with a focused query.
+  Use `get_user_profile`, `get_project_context`, or `get_learning_progress` when those are more specific.
+- Do not load the entire memory store. Retrieve only relevant top-K memories.
+- Save durable, explicitly stated user information with `save_memory`. Never turn an inference or
+  assistant suggestion into a user fact.
+- After a task that produced a durable preference, goal, state change, decision, or reusable lesson,
+  consider `extract_memories`; its results remain pending until the user confirms them.
+- Never store passwords, API keys, tokens, private keys, or transient results.
+- Use `expected_version` when updating a previously read memory.

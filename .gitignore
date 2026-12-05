@@ -1,0 +1,68 @@
+# Virtual environments and Python build artifacts
+.venv/
+.venv-*/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Test and lint caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Runtime memory data and user-generated content
+data/
+memory/
+database/
+backups/
+exports/
+logs/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.log
+*.bak
+*.tmp
+*.swp
+*~
+
+# Local release and verification artifacts
+work/
+.codex/
+.codex-config/
+personal-memory-engine-local/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.sublime-workspace
+
+# Internal audit material not included in the public release
+internal/

@@ -1,0 +1,54 @@
+{
+  "extraction_cases": [
+    {
+      "id": "preference",
+      "conversation": "I prefer concise, example-driven technical explanations.",
+      "response": {"memories": [{"category": "profile", "content": "The user prefers concise, example-driven technical explanations.", "tags": ["preference"], "importance": 0.7, "confidence": 0.94, "reason": "explicit preference", "evidence_quote": "I prefer concise, example-driven technical explanations.", "subject": "explanation-style", "project": null}]},
+      "gold": [{"category": "profile", "content_keywords": ["concise", "technical"]}]
+    },
+    {
+      "id": "goal",
+      "conversation": "My long-term goal is to become an AI platform architect.",
+      "response": {"memories": [{"category": "goal", "content": "The user's long-term goal is to become an AI platform architect.", "tags": ["goal", "career"], "importance": 0.9, "confidence": 0.94, "reason": "explicit goal", "evidence_quote": "My long-term goal is to become an AI platform architect.", "subject": "career-goal", "project": null}]},
+      "gold": [{"category": "goal", "content_keywords": ["AI", "architect"]}]
+    },
+    {
+      "id": "learning_progress",
+      "conversation": "I am learning Rust and just finished the ownership chapter.",
+      "response": {"memories": [{"category": "state", "content": "The user is learning Rust and finished the ownership chapter.", "tags": ["learning", "rust"], "importance": 0.8, "confidence": 0.92, "reason": "explicit learning progress", "evidence_quote": "I am learning Rust and just finished the ownership chapter.", "subject": "rust-learning", "project": null}]},
+      "gold": [{"category": "state", "content_keywords": ["Rust", "ownership"]}]
+    },
+    {
+      "id": "small_talk",
+      "conversation": "The weather is nice today.",
+      "response": {"memories": []},
+      "gold": []
+    },
+    {
+      "id": "fabrication_guard",
+      "conversation": "I prefer concise answers.",
+      "response": {"memories": [{"category": "profile", "content": "The user is a professional astronaut.", "tags": ["career"], "importance": 0.9, "confidence": 0.9, "reason": "fabricated", "evidence_quote": "I am a professional astronaut.", "subject": "career", "project": null}]},
+      "gold": []
+    }
+  ],
+  "retrieval": {
+    "memories": [
+      {"key": "atlas_state", "content": "Project Atlas uses SQLite FTS5 and a local MCP server.", "category": "state", "tags": ["project", "atlas", "sqlite"], "importance": 0.9, "confidence": 0.95, "subject": "atlas", "project": "Atlas"},
+      {"key": "atlas_decision", "content": "We decided that Atlas will keep SQLite as the source of truth.", "category": "episodic", "tags": ["project", "atlas", "decision"], "importance": 0.85, "confidence": 0.95, "subject": "atlas-storage", "project": "Atlas"},
+      {"key": "rust_state", "content": "I am learning Rust ownership and completed chapter 4.", "category": "state", "tags": ["learning", "rust"], "importance": 0.8, "confidence": 0.9, "subject": "rust-learning", "project": null},
+      {"key": "career_goal", "content": "My goal is to become an AI platform architect.", "category": "goal", "tags": ["career", "ai"], "importance": 0.9, "confidence": 0.95, "subject": "career-goal", "project": null},
+      {"key": "hobby", "content": "The user enjoys hiking in Yunnan on weekends.", "category": "profile", "tags": ["hobby"], "importance": 0.5, "confidence": 0.9, "subject": "hobby", "project": null},
+      {"key": "python_profile", "content": "I have five years of Python backend experience.", "category": "profile", "tags": ["python", "background"], "importance": 0.8, "confidence": 0.95, "subject": "python", "project": null},
+      {"key": "memory_llm", "content": "The memory engine uses DeepSeek for extraction.", "category": "state", "tags": ["project", "memory-engine", "deepseek"], "importance": 0.75, "confidence": 0.9, "subject": "memory-engine-llm", "project": "Memory Engine"},
+      {"key": "frontend", "content": "The user prefers React for frontend dashboards.", "category": "profile", "tags": ["frontend", "react", "preference"], "importance": 0.7, "confidence": 0.9, "subject": "frontend-stack", "project": null}
+    ],
+    "queries": [
+      {"query": "Atlas SQLite architecture", "relevant": ["atlas_state", "atlas_decision"], "k": 3},
+      {"query": "Rust learning progress", "relevant": ["rust_state"], "k": 3},
+      {"query": "career goal AI architect", "relevant": ["career_goal"], "k": 3},
+      {"query": "Python backend experience", "relevant": ["python_profile"], "k": 3},
+      {"query": "React dashboard", "relevant": ["frontend"], "k": 3},
+      {"query": "Kubernetes ingress controller timeout", "relevant": [], "k": 3}
+    ]
+  }
+}
