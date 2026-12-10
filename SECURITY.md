@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-The current package baseline is `0.1.0`. The development tree contains an unreleased experimental Evolution Engine; it is not covered by a published support statement until a versioned release is approved. Security fixes target the latest published release.
+The current prerelease is `0.2.0a1` and includes an experimental Evolution Engine. The stable published baseline is `0.1.0`. Security fixes target the latest published release.
 
 ## Reporting a vulnerability
 

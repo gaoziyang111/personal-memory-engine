@@ -8,7 +8,7 @@
 
 **Give Your AI Agents a Persistent Memory.**
 
-> **Project status:** The published `0.1.0` baseline focuses on the Memory Engine. The current development tree also contains an experimental Evolution Engine; it has not completed PME V1.0 acceptance and must not be described as production-ready.
+> **Project status:** The stable public baseline is `0.1.0`. The current release candidate is `0.2.0a1` and includes an experimental Evolution Engine that has not completed PME V1.0 acceptance. It must not be described as production-ready.
 
 Personal Memory Engine stores durable user context in local SQLite, exposes it through an MCP stdio server, maintains a human-readable Markdown projection, and uses an optional OpenAI-compatible model only for language-understanding tasks such as memory extraction.
 
@@ -60,7 +60,7 @@ The core cross-session workflow is:
 
 ## Core features
 
-Current version: **0.1.0**
+Current version: **0.2.0a1**
 
 Implemented and tested:
 

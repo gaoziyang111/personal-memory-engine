@@ -24,6 +24,7 @@ README_CN.md
 README.md
 scripts/check-public-release.ps1
 SECURITY.md
+src/memory_engine/__init__.py
 src/memory_engine/cli.py
 src/memory_engine/config.py
 src/memory_engine/evolution/__init__.py

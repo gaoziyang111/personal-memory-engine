@@ -1,17 +1,15 @@
 # Open Source Phase D: Release Candidate Audit
 
-Status: Release candidate prepared; no staging, commit, push, tag, or GitHub Release has been performed. Awaiting explicit user approval.
+Status: Release candidate approved by the user; prerelease version `0.2.0a1` prepared for publication.
 
 Date: 2026-12-10
 
 ## 1. Repository State
 
 - Branch: `feature/self-evolving-agent-1b`
-- HEAD: `ed788f282fda5fdf0cd9d88a317183eeff2f4cd8`
-- Remote main: `ed788f282fda5fdf0cd9d88a317183eeff2f4cd8`
-- The remote feature branch does not exist yet.
-- Staged files: none.
-- The release candidate must be reviewed from the current dirty feature branch before staging.
+- Initial feature commit: `332144c5cb8298aa0981e12874867d6df2ac721e`
+- The candidate includes the Memory Engine, experimental Evolution Engine, documentation, tests, CI, release tooling, and public release checks.
+- The remote feature branch has been pushed and CI has passed on Ubuntu and Windows.
 
 ## 2. Public Release Set
 
@@ -21,54 +19,62 @@ The machine-readable release set is:
 .github/public-release-files.txt
 ```
 
-It intentionally contains only reviewed public files. The following remain excluded:
+It contains only reviewed public files. Excluded from publication:
 
 - `docs/evolution/**` internal audit material;
 - `work/`;
 - `internal/`;
-- `evolution.db`, SQLite databases, WAL/SHM files;
-- logs, caches, virtual environments, build products;
+- databases and WAL/SHM files;
+- logs, caches, virtual environments, and build products;
 - the accidental zero-byte root artifacts.
+
+The manifest is regenerated for the `0.2.0a1` version bump before the final commit.
 
 ## 3. Verification
 
-- Full pytest suite: exit code `0`; 185 tests collected.
+- Full pytest suite: 185 tests, exit code `0`.
 - Ruff lint: passed.
-- Ruff format check: passed; 183 files formatted at the last check.
-- Public release checker: passed for the planned public set with documented synthetic-fixture warnings.
-- Wheel: built and imported from a temporary target.
-- sdist: built and inspected.
+- Ruff format check: passed.
+- Public release checker: passed with documented synthetic-fixture warnings.
+- Wheel and sdist built and inspected.
+- Wheel imports `memory_engine` and `memory_engine.evolution`.
 - Console entry points verified:
   - `personal-memory`
   - `personal-memory-mcp`
   - `personal-memory-evolution-mcp`
-- License, NOTICE, and package metadata verified in the wheel.
-- WSL: **NOT VERIFIED** because pytest, mcp, and ruff are unavailable.
+- Remote GitHub CI passed on Ubuntu and Windows.
+- WSL remains **NOT VERIFIED** because pytest, mcp, and ruff are unavailable.
 - No real external LLM API was called.
 
-## 4. Release Caveats
+## 4. Version and Release Decision
 
-- The Evolution Engine is still experimental and does not have completed PME V1.0 lifecycle/operations acceptance.
-- The CI and release-candidate workflows have not run on GitHub because this branch is not pushed.
-- The standard `python -m build` command was not locally available because the existing virtual environment lacks the installed build package and an ignored local `build/` directory shadows the module. Packaging was verified through `pip wheel` and `setuptools.build_meta`; CI installs the declared development dependency in a clean checkout.
-- WSL support is not verified and must be explicitly accepted or remediated before release.
+The new version is a prerelease because the Evolution Engine remains experimental:
 
-## 5. Required Approval Sequence
+```text
+package version: 0.2.0a1
+git tag:         v0.2.0a1
+release type:    GitHub prerelease
+```
 
-The next actions require separate explicit user approval:
+The stable published baseline remains `0.1.0`.
 
-1. Approve the exact file list in `.github/public-release-files.txt`.
-2. Approve `git add` for that file list.
-3. Review the staged diff.
-4. Approve commit.
-5. Approve push of the feature branch.
-6. Run or review CI and the manual release-candidate workflow.
-7. Approve any merge, tag, or GitHub Release separately.
+## 5. Publication Sequence
 
-No action in this report authorizes a commit, push, merge, tag, or release.
+The approved sequence is:
 
-## 6. Current Recommendation
+1. Commit the version bump and regenerated public manifest.
+2. Push the release commit.
+3. Merge the release branch into `main`.
+4. Run the manual release-candidate workflow on `main`.
+5. Create the `v0.2.0a1` tag and GitHub prerelease with wheel/sdist artifacts.
+6. Verify the tag, release, and main branch state.
 
-The release candidate is technically buildable and testable, but it is not yet a published release and not yet verified in WSL or GitHub Actions. Do not publish until the user approves the exact manifest and the remaining release gates are resolved or explicitly accepted.
+## 6. Safety Boundaries
 
-**Phase D status: prepared and awaiting explicit approval.**
+- No real Memory or Evolution database is published.
+- No API key, password, token, or private key is published.
+- No internal audit record is added to the release manifest.
+- No automatic self-modification or approval path is introduced.
+- No real Proposal is approved or applied.
+
+**Release target: `v0.2.0a1` prerelease.**

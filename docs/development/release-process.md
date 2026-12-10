@@ -70,7 +70,7 @@ The manual `Release Candidate` workflow is started with `workflow_dispatch`. It 
 
 Do not change the package version without a separate user decision.
 
-Current metadata is `0.1.0`. The Evolution Engine in the development tree is experimental and unreleased. If a release includes it, the version, changelog, SECURITY.md, README status, and test report must be updated together before release approval.
+Current metadata is `0.2.0a1`. This is a prerelease containing the experimental Evolution Engine. The stable published baseline is `0.1.0`. Any subsequent release must update version metadata, changelog, SECURITY.md, README status, and test reporting together.
 
 ## 6. Release Gates
 

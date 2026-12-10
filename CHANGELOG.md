@@ -4,7 +4,7 @@ All notable changes to Personal Memory Engine are documented here.
 
 The format is based on Keep a Changelog principles.
 
-## [Unreleased]
+## [0.2.0a1] - 2026-12-10
 
 ### Added
 
