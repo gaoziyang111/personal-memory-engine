@@ -66,3 +66,17 @@ Desktop.ini
 
 # Internal audit material not included in the public release
 internal/
+
+# SQLite sidecars for non-.db suffixes
+*.sqlite-*
+*.sqlite3-*
+
+# Accidental shell/tool-created files at repository root
+# These are local artifacts; presence here prevents accidental staging.
+/0
+/0.0860
+/ApprovalService
+/ExperienceRecorder
+/ProposalService
+/SelfEvaluator
+/efficiency_target

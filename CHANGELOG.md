@@ -9,6 +9,12 @@ The format is based on Keep a Changelog principles.
 ### Added
 
 - GitHub Actions CI for Windows and Ubuntu on Python 3.12.
+- Added distribution build and wheel-install verification to CI.
+- Added a manual release-candidate workflow that uploads artifacts without publishing a release.
+- Added the `build` development dependency and a documented release process.
+- Added a current 185-test report while preserving the historical 0.1.0 report.
+- Added public Evolution user, architecture, and testing documentation for the experimental subsystem.
+- Documented the separate Evolution database, nine Agent-safe MCP tools, explicit migration, and local approval-only execution boundary.
 - Terminal MCP demonstration transcript and GIF recording guide.
 - Explicit real-versus-mock test evidence in the public test report.
 - User data isolation guidance in security and privacy documentation.

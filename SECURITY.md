@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-This release candidate is version `0.2.x`. Security fixes are expected to target the latest release.
+The current package baseline is `0.1.0`. The development tree contains an unreleased experimental Evolution Engine; it is not covered by a published support statement until a versioned release is approved. Security fixes target the latest published release.
 
 ## Reporting a vulnerability
 
@@ -56,6 +56,20 @@ This is defense in depth, not a guarantee that every secret format can be recogn
 ## MCP approval
 
 The Codex example uses server-scoped `default_tools_approval_mode = "approve"` because some Codex installations use approval policy `never`. This is a broad trust setting and should be enabled only for this local trusted executable. Users may choose stricter approval behavior.
+
+## Evolution approval boundary
+
+The experimental Evolution Engine has a stricter separation between Agent and user actions:
+
+- The Evolution MCP server exposes no approval tool.
+- The Evolution MCP server exposes no Patch-apply tool.
+- Approval and rejection are local CLI operations requiring an interactive terminal.
+- Approval is bound to the Proposal hash and, when present, the Patch hash.
+- Controlled execution requires an approved record, matching hashes, path checks, a clean worktree, file backups, and test execution.
+- Evolution uses `evolution.db`; it must not modify `memory.db`.
+- Migration is explicit and must not be triggered by MCP startup, imports, or ordinary reads.
+
+See [Evolution Engine User Guide](docs/evolution-user-guide.md) and [Evolution Architecture](docs/architecture/evolution.md).
 
 ## Safe deployment checklist
 

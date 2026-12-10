@@ -1,0 +1,464 @@
+{
+  "captured_from": {
+    "mcp_sdk": "1.30.0",
+    "python": "3.14.6",
+    "server_name": "Personal Memory Evolution"
+  },
+  "format_version": 1,
+  "tool_count": 9,
+  "tools": [
+    {
+      "description": "Record a structured task Experience without calling an LLM.",
+      "inputSchema": {
+        "properties": {
+          "failure_category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Failure Category"
+          },
+          "idempotency_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Idempotency Key"
+          },
+          "lesson": {
+            "default": "",
+            "title": "Lesson",
+            "type": "string"
+          },
+          "metadata": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Metadata"
+          },
+          "outcome": {
+            "title": "Outcome",
+            "type": "string"
+          },
+          "task_summary": {
+            "title": "Task Summary",
+            "type": "string"
+          },
+          "task_type": {
+            "title": "Task Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_type",
+          "task_summary",
+          "outcome"
+        ],
+        "title": "record_experienceArguments",
+        "type": "object"
+      },
+      "name": "record_experience",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "record_experienceDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "List recorded Experiences with task, outcome and time filters.",
+      "inputSchema": {
+        "properties": {
+          "created_from": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Created From"
+          },
+          "created_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Created To"
+          },
+          "limit": {
+            "default": 100,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Outcome"
+          },
+          "task_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Task Type"
+          }
+        },
+        "title": "list_experiencesArguments",
+        "type": "object"
+      },
+      "name": "list_experiences",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "list_experiencesDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "Return one Experience by ID.",
+      "inputSchema": {
+        "properties": {
+          "experience_id": {
+            "title": "Experience Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "experience_id"
+        ],
+        "title": "get_experienceArguments",
+        "type": "object"
+      },
+      "name": "get_experience",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_experienceDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "Evaluate an Experience using rules, optionally enhanced by a validated LLM result.",
+      "inputSchema": {
+        "properties": {
+          "experience_id": {
+            "title": "Experience Id",
+            "type": "string"
+          },
+          "use_llm": {
+            "default": false,
+            "title": "Use Llm",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "experience_id"
+        ],
+        "title": "evaluate_experienceArguments",
+        "type": "object"
+      },
+      "name": "evaluate_experience",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "evaluate_experienceDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "List immutable Evaluation history.",
+      "inputSchema": {
+        "properties": {
+          "created_from": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Created From"
+          },
+          "created_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Created To"
+          },
+          "evaluator_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Evaluator Version"
+          },
+          "experience_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Experience Id"
+          },
+          "limit": {
+            "default": 100,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "title": "list_evaluationsArguments",
+        "type": "object"
+      },
+      "name": "list_evaluations",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "list_evaluationsDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "Create a hash-bound Proposal; optionally submit it for human approval.",
+      "inputSchema": {
+        "properties": {
+          "affected_files": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Affected Files"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "evaluation_id": {
+            "title": "Evaluation Id",
+            "type": "string"
+          },
+          "patch_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Patch Text"
+          },
+          "rationale": {
+            "title": "Rationale",
+            "type": "string"
+          },
+          "submit_for_approval": {
+            "default": false,
+            "title": "Submit For Approval",
+            "type": "boolean"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "evaluation_id",
+          "title",
+          "description",
+          "rationale"
+        ],
+        "title": "create_proposalArguments",
+        "type": "object"
+      },
+      "name": "create_proposal",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "create_proposalDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "Return one Proposal including its hashes and current status.",
+      "inputSchema": {
+        "properties": {
+          "proposal_id": {
+            "title": "Proposal Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "proposal_id"
+        ],
+        "title": "get_proposalArguments",
+        "type": "object"
+      },
+      "name": "get_proposal",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_proposalDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "List Proposals with evaluation, status and time filters.",
+      "inputSchema": {
+        "properties": {
+          "created_from": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Created From"
+          },
+          "created_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Created To"
+          },
+          "evaluation_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Evaluation Id"
+          },
+          "limit": {
+            "default": 100,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          }
+        },
+        "title": "list_proposalsArguments",
+        "type": "object"
+      },
+      "name": "list_proposals",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "list_proposalsDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "List Proposals waiting for a separate user-controlled approval action.",
+      "inputSchema": {
+        "properties": {
+          "limit": {
+            "default": 100,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "list_pending_approvalsArguments",
+        "type": "object"
+      },
+      "name": "list_pending_approvals",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "list_pending_approvalsDictOutput",
+        "type": "object"
+      }
+    }
+  ]
+}

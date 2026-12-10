@@ -14,9 +14,12 @@ Personal Memory Engine depends on open-source Python packages installed by the u
 
 | Package | Tested version | License |
 |---|---:|---|
+| `build` | resolved by environment | MIT |
 | `pytest` | 9.2.0 | MIT |
 | `pytest-cov` | 7.1.0 | MIT |
 | `ruff` | 0.17.6 | MIT |
+
+`build` is development-only and is not a runtime dependency.
 
 ## Key transitive dependencies observed during release audit
 

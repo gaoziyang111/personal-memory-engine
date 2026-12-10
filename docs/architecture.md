@@ -1,5 +1,7 @@
 # Architecture
 
+This document describes the Memory Engine. The experimental Evolution Engine is documented separately in [Evolution Architecture](architecture/evolution.md).
+
 ```text
 Codex / Agent
     |

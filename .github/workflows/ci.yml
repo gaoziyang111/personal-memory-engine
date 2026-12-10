@@ -47,3 +47,16 @@ jobs:
 
       - name: Run tests
         run: python -m pytest
+
+      - name: Check public release surface
+        shell: pwsh
+        run: ./scripts/check-public-release.ps1 -AllTracked
+
+      - name: Build distributions
+        run: python -m build
+
+      - name: Verify built wheel
+        run: |
+          python -c "from pathlib import Path; import subprocess, sys; wheel = next(Path('dist').glob('*.whl')); subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--no-deps', '--force-reinstall', str(wheel)])"
+          python -c "import memory_engine, memory_engine.evolution; print(memory_engine.__version__)"
+          python -m pip check

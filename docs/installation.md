@@ -50,6 +50,17 @@ backups/        SQLite backup and manifest
 exports/        JSON exports
 ```
 
+## Evolution Engine
+
+Evolution is an experimental subsystem with a separate database. It uses `evolution.db` in the same data directory by default.
+
+```powershell
+.\.venv\Scripts\personal-memory.exe evolution status
+.\.venv\Scripts\personal-memory.exe evolution migrate
+```
+
+Migration is explicit; MCP startup and ordinary reads must not migrate the database automatically. The `personal-memory-evolution-mcp` console entry point is declared in `pyproject.toml`; a fresh installation is required to create it. The current audit virtual environment predates that declaration, so the entry point is **NOT VERIFIED** in this environment. See [Evolution Engine User Guide](evolution-user-guide.md) for the full setup and safety boundary.
+
 ## Verify Installation
 
 ```powershell

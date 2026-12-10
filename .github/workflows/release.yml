@@ -1,0 +1,57 @@
+name: Release Candidate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build release candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install project
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Run Ruff lint
+        run: ruff check src tests scripts
+
+      - name: Check Ruff formatting
+        run: ruff format --check src tests scripts
+
+      - name: Run tests
+        run: python -m pytest
+
+      - name: Check public release surface
+        shell: pwsh
+        run: ./scripts/check-public-release.ps1 -AllTracked
+
+      - name: Build distributions
+        run: python -m build
+
+      - name: Verify built wheel
+        run: |
+          python -c "from pathlib import Path; import subprocess, sys; wheel = next(Path('dist').glob('*.whl')); subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--no-deps', '--force-reinstall', str(wheel)])"
+          python -c "import memory_engine, memory_engine.evolution; print(memory_engine.__version__)"
+          python -m pip check
+
+      - name: Upload release-candidate artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: personal-memory-engine-dist
+          path: dist/*
+          if-no-files-found: error
