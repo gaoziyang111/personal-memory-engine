@@ -49,3 +49,9 @@ Reports:
 - `docs/memory-quality-report.md`
 
 The evaluation responses are deterministic mock LLM responses. They do not measure real model quality, but the local quality gate, evidence validation, deduplication, SQLite writes, and history behavior are real.
+
+## Evolution Tests
+
+The current development tree also contains Evolution tests for migrations, isolation, backup/restore, evaluation, proposals, approvals, controlled execution, and MCP contracts.
+
+The current Windows audit collected 185 tests and the full suite exited successfully. WSL remains **NOT VERIFIED** in this environment because pytest, mcp, and ruff are unavailable. See [Current Test Report](test-report-current.md) and [Evolution Testing](evolution-testing.md) for the exact scope and limitations.

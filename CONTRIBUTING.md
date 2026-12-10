@@ -52,6 +52,20 @@ Keep pull requests focused. Describe:
 
 Do not use real personal information or real credentials. Construct synthetic fixtures for sensitive-data tests. If a scanner flags a fake fixture, document why it is present and keep it narrowly scoped.
 
+## Evolution Changes
+
+The development tree includes an experimental Evolution Engine. When changing it:
+
+- keep `memory.db` and `evolution.db` separate;
+- preserve explicit migration and no-auto-migration behavior;
+- never add approval or Patch application to Agent-facing MCP tools;
+- keep Proposal and Patch hash validation intact;
+- use temporary databases and temporary Git repositories in tests;
+- never call a real LLM API in the default test suite;
+- update the Evolution user guide, architecture, and testing notes when behavior changes.
+
+Do not describe controlled or synthetic tests as real-world validation.
+
 ## License of contributions
 
 By submitting a contribution, you agree that it may be distributed under the project's Apache License 2.0, unless you explicitly state otherwise before the contribution is accepted.

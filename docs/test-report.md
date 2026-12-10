@@ -1,5 +1,7 @@
 # Test and Verification Report
 
+> **Historical baseline:** This report documents the published `0.1.0` Memory Engine baseline with 36 tests. For the current development tree and its 185-test result, see [Current Test Report](test-report-current.md).
+
 Date: 2026-12-05
 Version: 0.1.0
 

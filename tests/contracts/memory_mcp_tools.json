@@ -1,0 +1,551 @@
+{
+  "captured_from": {
+    "mcp_sdk": "1.30.0",
+    "python": "3.14.6",
+    "server_name": "Personal Memory Engine"
+  },
+  "format_version": 1,
+  "tool_count": 15,
+  "tools": [
+    {
+      "description": "Search relevant active memories using hybrid retrieval (keyword fallback when embeddings are absent).",
+      "inputSchema": {
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Category"
+          },
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "top_k": {
+            "default": 8,
+            "title": "Top K",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "search_memoriesArguments",
+        "type": "object"
+      },
+      "name": "search_memories",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "search_memoriesDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "Return active profile memories such as background, capabilities, and stable preferences.",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_user_profileArguments",
+        "type": "object"
+      },
+      "name": "get_user_profile",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_user_profileDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "Return relevant state, goals, decisions, and episodes for a named project.",
+      "inputSchema": {
+        "properties": {
+          "project_name": {
+            "title": "Project Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_name"
+        ],
+        "title": "get_project_contextArguments",
+        "type": "object"
+      },
+      "name": "get_project_context",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_project_contextDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "Explicitly save durable information stated by the user. Duplicate/conflict rules run locally.",
+      "inputSchema": {
+        "properties": {
+          "assertion_type": {
+            "default": "user_fact",
+            "title": "Assertion Type",
+            "type": "string"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "confidence": {
+            "default": 0.9,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "importance": {
+            "default": 0.6,
+            "title": "Importance",
+            "type": "number"
+          },
+          "observed_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Observed At"
+          },
+          "project": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Project"
+          },
+          "quality_score": {
+            "default": 0.7,
+            "title": "Quality Score",
+            "type": "number"
+          },
+          "source_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Source Ref"
+          },
+          "stability": {
+            "default": "unknown",
+            "title": "Stability",
+            "type": "string"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subject"
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Tags"
+          }
+        },
+        "required": [
+          "content",
+          "category"
+        ],
+        "title": "save_memoryArguments",
+        "type": "object"
+      },
+      "name": "save_memory",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "save_memoryDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "Update content of an existing memory. Pass expected_version to protect against stale overwrites.",
+      "inputSchema": {
+        "properties": {
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "expected_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Expected Version"
+          },
+          "memory_id": {
+            "title": "Memory Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "memory_id",
+          "content"
+        ],
+        "title": "update_memoryArguments",
+        "type": "object"
+      },
+      "name": "update_memory",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "update_memoryDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "Soft-delete by default. Hard deletion requires confirmation equal to the exact memory_id.",
+      "inputSchema": {
+        "properties": {
+          "confirmation": {
+            "default": "",
+            "title": "Confirmation",
+            "type": "string"
+          },
+          "hard": {
+            "default": false,
+            "title": "Hard",
+            "type": "boolean"
+          },
+          "memory_id": {
+            "title": "Memory Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "memory_id"
+        ],
+        "title": "delete_memoryArguments",
+        "type": "object"
+      },
+      "name": "delete_memory",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "delete_memoryDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "Find current and historical learning progress for a subject.",
+      "inputSchema": {
+        "properties": {
+          "subject": {
+            "title": "Subject",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject"
+        ],
+        "title": "get_learning_progressArguments",
+        "type": "object"
+      },
+      "name": "get_learning_progress",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_learning_progressDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "Extract quality-gated pending candidates; never writes directly into confirmed memory.",
+      "inputSchema": {
+        "properties": {
+          "conversation": {
+            "title": "Conversation",
+            "type": "string"
+          },
+          "observed_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Observed At"
+          },
+          "source_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Source Ref"
+          }
+        },
+        "required": [
+          "conversation"
+        ],
+        "title": "extract_memoriesArguments",
+        "type": "object"
+      },
+      "name": "extract_memories",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "extract_memoriesDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "List extracted candidates awaiting user confirmation.",
+      "inputSchema": {
+        "properties": {
+          "limit": {
+            "default": 20,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "review_pending_memoriesArguments",
+        "type": "object"
+      },
+      "name": "review_pending_memories",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "review_pending_memoriesDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "Accept a pending candidate only after explicit user confirmation.",
+      "inputSchema": {
+        "properties": {
+          "candidate_id": {
+            "title": "Candidate Id",
+            "type": "string"
+          },
+          "user_confirmed": {
+            "default": false,
+            "title": "User Confirmed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "candidate_id"
+        ],
+        "title": "accept_candidateArguments",
+        "type": "object"
+      },
+      "name": "accept_candidate",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "accept_candidateDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "Reject a pending extraction candidate while retaining an audit trail.",
+      "inputSchema": {
+        "properties": {
+          "candidate_id": {
+            "title": "Candidate Id",
+            "type": "string"
+          },
+          "reason": {
+            "default": "rejected by user",
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "candidate_id"
+        ],
+        "title": "reject_candidateArguments",
+        "type": "object"
+      },
+      "name": "reject_candidate",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "reject_candidateDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "Show immutable history snapshots for a memory.",
+      "inputSchema": {
+        "properties": {
+          "limit": {
+            "default": 50,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "memory_id": {
+            "title": "Memory Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "memory_id"
+        ],
+        "title": "get_memory_historyArguments",
+        "type": "object"
+      },
+      "name": "get_memory_history",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_memory_historyDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "Return local storage, category, candidate, history, and integrity statistics.",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_memory_statsArguments",
+        "type": "object"
+      },
+      "name": "get_memory_stats",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_memory_statsDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "Return a bounded, ready-to-inject memory context block rather than the entire store.",
+      "inputSchema": {
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Category"
+          },
+          "max_chars": {
+            "default": 6000,
+            "title": "Max Chars",
+            "type": "integer"
+          },
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "top_k": {
+            "default": 8,
+            "title": "Top K",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "build_memory_contextArguments",
+        "type": "object"
+      },
+      "name": "build_memory_context",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "build_memory_contextDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "List memories with optional category, status, and tag filters.",
+      "inputSchema": {
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Category"
+          },
+          "limit": {
+            "default": 100,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "status": {
+            "default": "active",
+            "title": "Status",
+            "type": "string"
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Tags"
+          }
+        },
+        "title": "list_memoriesArguments",
+        "type": "object"
+      },
+      "name": "list_memories",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "list_memoriesDictOutput",
+        "type": "object"
+      }
+    }
+  ]
+}

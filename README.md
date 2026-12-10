@@ -8,6 +8,8 @@
 
 **Give Your AI Agents a Persistent Memory.**
 
+> **Project status:** The stable public baseline is `0.1.0`. The current release candidate is `0.2.0a1` and includes an experimental Evolution Engine that has not completed PME V1.0 acceptance. It must not be described as production-ready.
+
 Personal Memory Engine stores durable user context in local SQLite, exposes it through an MCP stdio server, maintains a human-readable Markdown projection, and uses an optional OpenAI-compatible model only for language-understanding tasks such as memory extraction.
 
 The project is designed around four principles:
@@ -22,6 +24,7 @@ The project is designed around four principles:
 - [What problem it solves](#what-problem-it-solves)
 - [Core scenario](#core-scenario)
 - [Core features](#core-features)
+- [Evolution Engine (experimental)](#evolution-engine-experimental)
 - [Demo](#demo)
 - [Architecture](#architecture)
 - [Installation](#installation)
@@ -57,7 +60,7 @@ The core cross-session workflow is:
 
 ## Core features
 
-Current version: **0.1.0**
+Current version: **0.2.0a1**
 
 Implemented and tested:
 
@@ -73,7 +76,25 @@ Implemented and tested:
 - MCP stdio server with 15 tools.
 - Backup, restore, JSON export, candidate review, and audit history.
 
-The checked-in test suite currently contains **36 passing tests** on Windows and WSL Ubuntu with Python 3.12. Real DeepSeek inference has not been exercised in this repository because no API key is included.
+The current development tree collects **185 tests**. The full Windows suite passed in the audit environment; WSL execution is currently **NOT VERIFIED** because pytest, mcp, and ruff are unavailable there. The published `0.1.0` Memory baseline previously reported 36 tests. Real DeepSeek inference has not been exercised in this repository because no API key is included.
+
+## Evolution Engine (experimental)
+
+The current development tree also provides a separate Evolution Engine for task learning and controlled improvement:
+
+```text
+task -> Experience -> Evaluation -> Improvement Proposal -> local human approval -> optional controlled execution
+```
+
+Key boundaries:
+
+- Evolution uses its own `evolution.db`; it does not modify `memory.db`.
+- The Evolution MCP server exposes 9 Agent-safe tools and no approval or Patch-apply tool.
+- Approval is local CLI-only and is bound to Proposal and Patch hashes.
+- Migration is an explicit `personal-memory evolution migrate` operation.
+- Experience lifecycle, operational health, and real-world effectiveness are still under development.
+
+See [Evolution Engine User Guide](docs/evolution-user-guide.md), [Evolution Architecture](docs/architecture/evolution.md), and [Evolution Testing](docs/evolution-testing.md).
 
 ## Demo
 
@@ -120,7 +141,8 @@ Personal Memory MCP Server
 
 More detail:
 
-- [Architecture](docs/architecture.md)
+- [Memory architecture](docs/architecture.md)
+- [Evolution architecture](docs/architecture/evolution.md)
 - [Data model](docs/data-model.md)
 - [Automatic memory quality](docs/memory-quality.md)
 - [Security and backups](docs/security-backup.md)
@@ -165,6 +187,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup.ps1
 ```
 
 The default data directory is outside the repository. Source code and user memory remain separate.
+
+### Evolution Engine (experimental)
+
+Evolution uses the same `PME_DATA_DIR` by default and stores its state in `evolution.db`. Migrations remain explicit:
+
+```powershell
+.\.venv\Scripts\personal-memory.exe evolution status
+.\.venv\Scripts\personal-memory.exe evolution migrate
+```
+
+The `personal-memory-evolution-mcp` console entry point is declared in `pyproject.toml`. A fresh editable or package installation is required to create it. The existing audit virtual environment predates that declaration, so this entry point is **NOT VERIFIED** in the current environment.
 
 ## Configuration
 
@@ -235,6 +268,8 @@ A manual configuration example is available at [codex/config.toml.example](codex
 
 After registration, start a new Codex session to load the MCP tools. See [Codex integration](docs/codex-integration.md).
 
+Evolution is a separate MCP server. It does not add approval or Patch-apply tools to the Memory server. See the [Evolution user guide](docs/evolution-user-guide.md) for its nine Agent-safe tools and local approval boundary.
+
 ## Memory Model
 
 | Category | Purpose |
@@ -275,6 +310,22 @@ Automatic extraction produces **pending candidates only**. Confirmation is requi
 | `reject_candidate` | Reject with audit trail |
 | `get_memory_stats` | Inspect storage and integrity statistics |
 
+The Evolution MCP server separately exposes 9 tools:
+
+| Tool | Purpose |
+|---|---|
+| `record_experience` | Record a task result and evidence |
+| `list_experiences` | Query Experience history |
+| `get_experience` | Retrieve one Experience |
+| `evaluate_experience` | Create an Evaluation |
+| `list_evaluations` | Query Evaluation history |
+| `create_proposal` | Create a draft Proposal |
+| `get_proposal` | Retrieve a Proposal with hashes and status |
+| `list_proposals` | Query Proposals |
+| `list_pending_approvals` | Read Proposals awaiting local approval |
+
+The Evolution server does not expose approval or Patch-apply actions.
+
 ## CLI
 
 ```powershell
@@ -287,6 +338,20 @@ Automatic extraction produces **pending candidates only**. Confirmation is requi
 
 Backups are stored outside the source tree by default. Restore requires the literal confirmation value `RESTORE`, and a pre-restore backup is created automatically.
 
+Evolution uses a separate local command surface:
+
+```powershell
+.\.venv\Scripts\personal-memory.exe evolution status
+.\.venv\Scripts\personal-memory.exe evolution migrate
+.\.venv\Scripts\personal-memory.exe evolution pending
+.\.venv\Scripts\personal-memory.exe evolution show <proposal-id>
+.\.venv\Scripts\personal-memory.exe evolution history <proposal-id>
+.\.venv\Scripts\personal-memory.exe evolution approve <proposal-id> --proposal-hash <hash>
+.\.venv\Scripts\personal-memory.exe evolution reject <proposal-id> --proposal-hash <hash>
+```
+
+Approval requires an interactive terminal. The Evolution MCP server does not expose approval or Patch-apply actions.
+
 ## Testing
 
 ```powershell
@@ -297,7 +362,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\smoke-mcp.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-codex-e2e.ps1
 ```
 
-The tests cover CRUD, persistence, FTS synchronization, conflict handling, backups, automatic memory quality, paraphrase detection, short-term learning progress, credential rejection, and Codex-native MCP calls. See [Testing](docs/testing.md) and [Test report](docs/test-report.md).
+The current development tree collects 185 tests. The Memory tests cover CRUD, persistence, FTS synchronization, conflict handling, backups, automatic memory quality, paraphrase detection, short-term learning progress, credential rejection, and Codex-native MCP calls. The Evolution tests cover migrations, isolation, backup/restore, evaluation, proposals, approvals, execution, and MCP contracts.
+
+See [Testing](docs/testing.md), [Evolution Testing](docs/evolution-testing.md), and [Current Test Report](docs/test-report-current.md). The historical [0.1.0 Test Report](docs/test-report.md) remains available. The current audit verified Windows results only. WSL Python 3.12.3 exists, but pytest, mcp, and ruff are unavailable; WSL is **NOT VERIFIED**. No real LLM API is called by the test suite.
 
 ## Privacy and Security
 
@@ -308,6 +375,9 @@ The tests cover CRUD, persistence, FTS synchronization, conflict handling, backu
 - Restore requires explicit confirmation and checksum/integrity validation.
 - Historical snapshots and audit records remain local.
 - Markdown is a generated projection, not a retrieval source.
+- Evolution and Memory use separate SQLite databases.
+- Evolution MCP cannot approve or apply a Proposal.
+- Proposal approval and controlled execution are local CLI-only operations.
 
 Read [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md) before deploying.
 
@@ -320,6 +390,10 @@ Read [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md) before deploying.
 - Embedding retrieval is optional and disabled by default.
 - Automatic extraction remains model-assisted; the deterministic quality gate reduces risk but does not eliminate extraction errors.
 - The Markdown mirror is generated output and must not be edited as a source of truth.
+- Evolution is experimental and has not completed PME V1.0 acceptance.
+- Experience archive, deprecation, merge, and retention workflows are incomplete.
+- Evolution health reporting still needs stricter backup and quality semantics.
+- Real-world Evolution effectiveness and long-term operation are not established.
 
 See [Roadmap](docs/roadmap.md) for planned work.
 
@@ -328,11 +402,12 @@ See [Roadmap](docs/roadmap.md) for planned work.
 - [Contributing](CONTRIBUTING.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Changelog](CHANGELOG.md)
+- [Release Process](docs/development/release-process.md)
 
 ## Repository Layout
 
 ```text
-src/memory_engine/   application source
+src/memory_engine/   application source (Memory and experimental Evolution)
 tests/               automated tests
 docs/                architecture, security, operations, and evaluation
 examples/            fictional example memories

@@ -8,6 +8,8 @@
 
 **Give Your AI Agents a Persistent Memory.**
 
+> **项目状态：** 稳定的公开基线是 `0.1.0`。当前发布候选版本是 `0.2.0a1`，包含实验性的 Evolution Engine；它尚未完成 PME V1.0 验收，不能描述为生产就绪。
+
 本地优先、可跨 Codex 会话使用的个人长期记忆系统。它通过 **MCP stdio Server** 向 Codex 暴露记忆工具，以 **SQLite + FTS5** 为结构化事实源，并维护可读的 **Markdown 镜像**。DeepSeek 或其他 OpenAI 兼容模型只用于记忆提取等语言理解任务，核心存取、冲突判断、安全过滤和检索均由本地程序完成。
 
 ## 目录
@@ -15,6 +17,7 @@
 - [项目定位](#项目定位)
 - [项目解决的问题](#项目解决的问题)
 - [核心功能与当前状态](#核心功能与当前状态)
+- [Evolution Engine（实验性）](#evolution-engine实验性)
 - [核心 MCP 场景](#核心-mcp-场景)
 - [实际运行演示](#实际运行演示)
 - [一、快速开始](#一快速开始)
@@ -38,14 +41,14 @@ AI Agent 在不同会话之间会丢失有价值的上下文，导致用户反�
 
 ## 核心功能与当前状态
 
-当前版本：**0.1.0**
+当前版本：**0.2.0a1**
 
 - Phase 1 MVP：已完成并通过测试。
 - Phase 2 自动记忆：已完成候选提取、分类、去重、冲突保护、待确认审核。
 - Phase 3 智能检索：已实现 FTS5 关键词检索、可选 Embedding 语义检索、混合检索、重要性和时间衰减、上下文预算。
 - Phase 4 工程完善：已实现审计历史、备份/恢复、JSON 导出、MCP 冒烟测试和评测脚本。
 
-社区文档：[贡献指南](CONTRIBUTING.md)、[行为准则](CODE_OF_CONDUCT.md)、[变更日志](CHANGELOG.md)。
+社区文档：[贡献指南](CONTRIBUTING.md)、[行为准则](CODE_OF_CONDUCT.md)、[变更日志](CHANGELOG.md)、[发布流程](docs/development/release-process.md)。
 
 ## 核心 MCP 场景
 
@@ -68,7 +71,25 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\smoke-mcp.ps1
 
 仓库不包含伪造截图或不存在的 GIF。完成真实录制后，可将 `demo.gif` 放入 `docs/demo/` 并在 README 中展示。
 
-已实际验证：**Windows 与 WSL Python 3.12 上各 36 项 pytest 全部通过**。此外使用三个全新的真实 `codex exec` 会话完成 Codex-native MCP 调用：会话 A 调用 `save_memory`，会话 B 在新进程中调用 `search_memories` 并取回同一条记忆，会话 C 调用 `extract_memories` 后确认候选保持 pending、正式记忆数量不变。实际环境为 Windows、Python 3.14.6、SQLite 3.53.2（FTS5 可用）、Codex CLI 0.173.0-alpha.4.1。代码要求 Python 3.12+。
+当前开发工作树共收集 **185 项测试**，Windows 全量测试在审计环境中通过。WSL 当前环境存在 Python 3.12.3，但 pytest、mcp 和 ruff 不可用，因此 WSL 状态为 **NOT VERIFIED**。此前 `0.1.0` Memory 基线报告的是 36 项测试。真实 DeepSeek 网络调用仍未执行，因为仓库不包含 API Key。代码要求 Python 3.12+。
+
+## Evolution Engine（实验性）
+
+当前开发工作树还提供独立的 Evolution Engine，用于从任务中积累经验并生成受人工约束的改进：
+
+```text
+task -> Experience -> Evaluation -> Improvement Proposal -> local human approval -> optional controlled execution
+```
+
+关键边界：
+
+- Evolution 使用独立的 `evolution.db`，不修改 `memory.db`。
+- Evolution MCP Server 暴露 9 个 Agent-safe 工具，不暴露审批或 Patch 应用工具。
+- 审批只能通过本地 CLI，且绑定 Proposal 和 Patch hash。
+- Migration 必须显式执行 `personal-memory evolution migrate`。
+- Experience 生命周期、运维健康度和真实世界效果仍在开发中。
+
+参见 [Evolution Engine 用户指南](docs/evolution-user-guide.md)、[Evolution 架构](docs/architecture/evolution.md) 和 [Evolution 测试](docs/evolution-testing.md)。
 
 > 目前没有可用的 DeepSeek API Key，因此真实模型远程调用未执行；LLM 路径使用严格模拟响应测试，API 不可用时会自动降级到本地规则提取，且不影响记忆读取与检索。
 
@@ -106,6 +127,8 @@ export PME_DATA_DIR="$HOME/.local/share/personal-memory-engine"
 ```
 
 ## 二、注册到 Codex MCP
+
+Evolution 使用独立的 MCP Server，不会向 Memory Server 添加审批或执行工具。其安全边界见 [Evolution 用户指南](docs/evolution-user-guide.md)。
 
 Codex 当前版本已确认为 stdio MCP Server 提供 `command`/`args`/`env` 配置。服务启动命令是：
 
@@ -161,6 +184,22 @@ DeepSeek Chat 当前不提供本项目所需的 Embedding 接口；语义检索�
 | `accept_candidate(candidate_id, user_confirmed)` | 用户确认后接受候选 |
 | `reject_candidate(candidate_id)` | 拒绝候选并保留审计 |
 | `get_memory_stats()` | 查看分类、状态、候选、历史、完整性 |
+
+Evolution MCP Server 另外暴露 9 个工具：
+
+| 工具 | 作用 |
+|---|---|
+| `record_experience` | 记录任务结果和证据 |
+| `list_experiences` | 查询 Experience 历史 |
+| `get_experience` | 获取单个 Experience |
+| `evaluate_experience` | 创建 Evaluation |
+| `list_evaluations` | 查询 Evaluation 历史 |
+| `create_proposal` | 创建 draft Proposal |
+| `get_proposal` | 查询 Proposal、hash 和状态 |
+| `list_proposals` | 查询 Proposal 列表 |
+| `list_pending_approvals` | 查询待人工审批的 Proposal |
+
+Evolution MCP 不暴露审批或 Patch 应用工具。
 
 ## 四、跨会话验收流程
 
@@ -268,9 +307,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\smoke-mcp.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-codex-e2e.ps1
 ```
 
-测试覆盖 CRUD、持久化、重复写入、目标更新、类别隔离、低置信冲突、FTS 同步、无关检索、上下文预算、候选提取、伪造事实拦截、敏感信息过滤、备份恢复、恢复保护、Markdown 非检索源、API 故障可用性、Episodic 共存、Superseded 防复活、合并前后历史快照，以及基于 13 组模拟对话的长期价值、类型、稳定性、来源、同义表达、目标变化和学习进度质量测试。
+当前工作树共收集 185 项测试。Memory 测试覆盖 CRUD、持久化、重复写入、目标更新、类别隔离、低置信冲突、FTS 同步、无关检索、上下文预算、候选提取、伪造事实拦截、敏感信息过滤、备份恢复、恢复保护、Markdown 非检索源、API 故障可用性、Episodic 共存、Superseded 防复活、合并前后历史快照，以及基于 13 组模拟对话的长期价值、类型、稳定性、来源、同义表达、目标变化和学习进度质量测试。Evolution 测试覆盖迁移、隔离、备份恢复、评价、提案、审批、受控执行和 MCP contract。
 
-检索评测见 [`docs/evaluation-report.md`](docs/evaluation-report.md)，自动记忆质量评测见 [`docs/memory-quality-report.md`](docs/memory-quality-report.md)。常见问题见 [`docs/faq.md`](docs/faq.md)。评测使用的是可重复的本地数据集和模拟模型响应，不代表真实 DeepSeek 推理质量。
+本次审计只验证了 Windows 结果；WSL 当前缺少 pytest、mcp 和 ruff，状态为 **NOT VERIFIED**。测试不会调用真实 LLM API。
+
+检索评测见 [`docs/evaluation-report.md`](docs/evaluation-report.md)，自动记忆质量评测见 [`docs/memory-quality-report.md`](docs/memory-quality-report.md)。当前全量测试见 [`docs/test-report-current.md`](docs/test-report-current.md)，历史 0.1.0 基线见 [`docs/test-report.md`](docs/test-report.md)。常见问题见 [`docs/faq.md`](docs/faq.md)。评测使用的是可重复的本地数据集和模拟模型响应，不代表真实 DeepSeek 推理质量。
 
 ## 九、项目结构
 
@@ -278,6 +319,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-codex-e2e.ps1
 personal-memory-engine/
 ├── src/memory_engine/
 │   ├── core/              CRUD、上下文、备份
+│   ├── evolution/         实验性 Evolution Engine
 │   ├── extraction/        LLM/规则候选提取
 │   ├── consolidation/     确定性的去重与冲突决策
 │   ├── retrieval/         FTS5、Embedding、Hybrid
@@ -298,6 +340,11 @@ personal-memory-engine/
 - SQLite 是唯一事实源，Markdown 是投影；手工编辑 Markdown 会被下一次同步覆盖。
 - 语义检索只有在配置了外部或本地 OpenAI 兼容 Embedding 服务时启用。
 - 当前是单用户、单数据集设计；数据库 schema 已为未来空间隔离预留扩展点。
+- Evolution 仍是实验性功能，尚未完成 PME V1.0 验收。
+- Experience 归档、弃用、合并和保留期流程尚未完整实现。
+- Evolution 健康报告还需要更严格的数据库、备份和质量语义。
+- 真实任务效果和长期运行效果尚未建立。
+- Evolution 和 Memory 使用独立 SQLite 数据库。
 - 尚未执行真实 DeepSeek 网络调用；拿到 Key 后应运行集成测试并观察提取质量。
 - 下一步计划见 [`docs/roadmap.md`](docs/roadmap.md)。
 

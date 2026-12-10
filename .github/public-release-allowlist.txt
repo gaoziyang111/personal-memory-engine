@@ -1,0 +1,31 @@
+# Public release allowlist for Personal Memory Engine.
+# The release checker evaluates include and exclude rules against normalized paths.
+# Exclusions always win. Keep this file conservative: add files intentionally.
+
+include:.env.example
+include:.gitattributes
+include:.gitignore
+include:CHANGELOG.md
+include:CODE_OF_CONDUCT.md
+include:CONTRIBUTING.md
+include:LICENSE
+include:NOTICE
+include:PRIVACY.md
+include:README.md
+include:README_CN.md
+include:SECURITY.md
+include:THIRD_PARTY_NOTICES.md
+include:pyproject.toml
+
+include:.github/**
+include:codex/**
+include:examples/**
+include:scripts/**
+include:src/memory_engine/**
+include:tests/**
+
+include:docs/**
+exclude:docs/evolution/**
+
+# docs/evolution contains internal design, audit and validation artifacts.
+# Add individual user-facing files explicitly after review and sanitization.

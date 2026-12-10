@@ -7,6 +7,7 @@ from typing import Any
 
 from .config import Settings
 from .errors import MemoryEngineError
+from .evolution.cli import add_evolution_parser, handle_evolution_command
 from .models import MemoryCategory, MemoryCreate, MemoryUpdate
 from .runtime import Runtime
 
@@ -74,10 +75,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     export = sub.add_parser("export", help="export structured JSON")
     export.add_argument("path", nargs="?")
+    add_evolution_parser(sub)
     return parser
 
 
-def _runtime(args: argparse.Namespace) -> Runtime:
+def _settings(args: argparse.Namespace) -> Settings:
     settings = Settings.from_env()
     if args.data_dir:
         settings = Settings(
@@ -103,6 +105,7 @@ def _runtime(args: argparse.Namespace) -> Runtime:
         settings = Settings.from_env(
             {
                 "PME_DATA_DIR": args.data_dir,
+                "PME_PROJECT_ROOT": str(settings.project_root),
                 "PME_LLM_BASE_URL": settings.llm_base_url or "",
                 "PME_LLM_API_KEY": settings.llm_api_key or "",
                 "PME_LLM_MODEL": settings.llm_model,
@@ -112,14 +115,21 @@ def _runtime(args: argparse.Namespace) -> Runtime:
                 "PME_EMBEDDING_MODEL": settings.embedding_model or "",
             }
         )
-    return Runtime.create(settings)
+    return settings
+
+
+def _runtime(args: argparse.Namespace) -> Runtime:
+    return Runtime.create(_settings(args))
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
-        runtime = _runtime(args)
+        settings = _settings(args)
+        if args.command == "evolution":
+            return handle_evolution_command(args, settings)
+        runtime = Runtime.create(settings)
         if args.command == "init":
             print(
                 _json(
